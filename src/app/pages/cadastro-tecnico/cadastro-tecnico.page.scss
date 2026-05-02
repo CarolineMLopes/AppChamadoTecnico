@@ -1,0 +1,40 @@
+.form-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.custom-input {
+  --background: var(--ion-color-light);
+  --border-radius: 12px;
+  --padding-start: 16px;
+  margin-bottom: 4px;
+  border-radius: 12px;
+}
+
+.error-msg {
+  color: var(--ion-color-danger);
+  font-size: 12px;
+  padding: 0 4px 8px 4px;
+}
+
+.obrigatorio {
+  color: var(--ion-color-danger);
+}
+
+.selector-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 4px 8px;
+}
+
+.submit-btn {
+  --border-radius: 12px;
+  height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 16px;
+}

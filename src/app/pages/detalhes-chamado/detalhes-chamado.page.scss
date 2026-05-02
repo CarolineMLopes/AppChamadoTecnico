@@ -1,0 +1,120 @@
+.details-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.priority-badge {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.status-pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+
+  &.aberto {
+    background: rgba(var(--ion-color-danger-rgb), 0.1);
+    color: var(--ion-color-danger);
+  }
+  &.em_andamento {
+    background: rgba(var(--ion-color-warning-rgb), 0.1);
+    color: var(--ion-color-warning);
+  }
+  &.concluido {
+    background: rgba(var(--ion-color-success-rgb), 0.1);
+    color: var(--ion-color-success);
+  }
+}
+
+.info-card {
+  background: var(--ion-color-light);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.info-group {
+  &.half { flex: 1; }
+
+  label {
+    display: block;
+    color: var(--ion-color-medium);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ion-color-step-800);
+  }
+}
+
+.info-row {
+  display: flex;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(0,0,0,0.06);
+  margin: 4px 0;
+}
+
+.description-section {
+  label {
+    display: block;
+    color: var(--ion-color-medium);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .description-text {
+    background: var(--ion-color-light);
+    padding: 18px;
+    border-radius: 16px;
+    line-height: 1.6;
+    color: var(--ion-color-step-850);
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+}
+
+.action-btn {
+  --border-radius: 12px;
+  height: 52px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ion-color-medium);
+}

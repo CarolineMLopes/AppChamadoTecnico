@@ -1,0 +1,82 @@
+.resumo-content {
+  --background: #f4f5f8;
+}
+
+.total-card {
+  background: var(--ion-color-primary);
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  color: white;
+
+  ion-icon {
+    font-size: 48px;
+    opacity: 0.9;
+  }
+
+  .total-num {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+  }
+
+  .total-label {
+    font-size: 14px;
+    opacity: 0.85;
+    display: block;
+  }
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ion-color-medium);
+  margin-bottom: 12px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+
+  ion-icon {
+    font-size: 28px;
+  }
+
+  .num {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .label {
+    font-size: 11px;
+    color: var(--ion-color-medium);
+    text-align: center;
+  }
+
+  &.aberto    { ion-icon, .num { color: var(--ion-color-danger); } }
+  &.em_andamento { ion-icon, .num { color: var(--ion-color-warning); } }
+  &.concluido { ion-icon, .num { color: var(--ion-color-success); } }
+  &.alta      { ion-icon, .num { color: var(--ion-color-danger); } }
+  &.media     { ion-icon, .num { color: var(--ion-color-warning); } }
+  &.baixa     { ion-icon, .num { color: var(--ion-color-success); } }
+}

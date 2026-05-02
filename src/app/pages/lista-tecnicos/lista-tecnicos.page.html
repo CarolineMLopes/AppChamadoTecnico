@@ -1,0 +1,55 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button routerLink="/menu">
+        <ion-icon slot="icon-only" name="home-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Lista de Técnicos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="novoCadastro()">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="main-container">
+    <ion-list lines="none" class="tecnico-list">
+      <ion-item-sliding *ngFor="let tecnico of tecnicos">
+        <ion-item class="tecnico-item">
+          <div slot="start" class="avatar" [class.inativo]="tecnico.situacao === 'inativo'">
+            {{ tecnico.nome.charAt(0).toUpperCase() }}
+          </div>
+          <ion-label>
+            <h3>{{ tecnico.nome }}</h3>
+            <p>{{ tecnico.especialidade }}</p>
+            <p class="contato">{{ tecnico.contato }}</p>
+          </ion-label>
+          <ion-badge slot="end" [color]="tecnico.situacao === 'ativo' ? 'success' : 'medium'">
+            {{ tecnico.situacao | titlecase }}
+          </ion-badge>
+        </ion-item>
+
+        <ion-item-options side="end">
+          <ion-item-option color="danger" (click)="excluir(tecnico.id)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-item-option>
+        </ion-item-options>
+      </ion-item-sliding>
+    </ion-list>
+
+    <div *ngIf="tecnicos.length === 0" class="empty-state">
+      <ion-icon name="people-outline"></ion-icon>
+      <p>Nenhum técnico cadastrado.</p>
+      <ion-button fill="clear" (click)="novoCadastro()">Cadastrar Técnico</ion-button>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="novoCadastro()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

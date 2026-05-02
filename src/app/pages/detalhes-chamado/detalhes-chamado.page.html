@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="confirmarExclusao()">
+        <ion-icon slot="icon-only" name="trash-outline" color="light"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div *ngIf="chamado" class="details-container">
+
+    <div class="header-section">
+      <ion-badge [color]="getPriorityColor(chamado.prioridade)" class="priority-badge">
+        PRIORIDADE {{ chamado.prioridade | uppercase }}
+      </ion-badge>
+      <div class="status-pill" [class]="chamado.status">
+        <ion-icon [name]="getStatusIcon(chamado.status)"></ion-icon>
+        <span>{{ formatStatus(chamado.status) }}</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-group">
+        <label>Título</label>
+        <h2>{{ chamado.titulo }}</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="info-row">
+        <div class="info-group half">
+          <label>Solicitante</label>
+          <p>{{ chamado.solicitante }}</p>
+        </div>
+        <div class="info-group half">
+          <label>Setor</label>
+          <p>{{ chamado.setor }}</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="info-row">
+        <div class="info-group half">
+          <label>Data de Abertura</label>
+          <p>{{ chamado.dataAbertura | date:'dd/MM/yyyy' }}</p>
+        </div>
+        <div class="info-group half">
+          <label>Técnico Responsável</label>
+          <p>{{ chamado.tecnicoResponsavel || 'Não atribuído' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="description-section">
+      <label>Descrição do Problema</label>
+      <div class="description-text">{{ chamado.descricao }}</div>
+    </div>
+
+    <div class="description-section" *ngIf="chamado.observacao">
+      <label>Observação</label>
+      <div class="description-text">{{ chamado.observacao }}</div>
+    </div>
+
+    <ion-button expand="block" (click)="atualizarStatus()" class="action-btn">
+      <ion-icon slot="start" name="refresh-outline"></ion-icon>
+      Atualizar Status
+    </ion-button>
+  </div>
+
+  <div *ngIf="!chamado" class="empty-state">
+    <p>Chamado não encontrado.</p>
+    <ion-button routerLink="/home">Voltar</ion-button>
+  </div>
+</ion-content>

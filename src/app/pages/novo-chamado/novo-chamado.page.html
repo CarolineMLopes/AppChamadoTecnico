@@ -1,0 +1,75 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="chamadoForm" (ngSubmit)="salvar()">
+    <div class="form-container">
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Solicitante <span class="obrigatorio">*</span></ion-label>
+        <ion-input formControlName="solicitante" placeholder="Nome do solicitante"></ion-input>
+      </ion-item>
+      <div class="error-msg" *ngIf="f['solicitante'].touched && f['solicitante'].invalid">
+        Campo obrigatório
+      </div>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Setor <span class="obrigatorio">*</span></ion-label>
+        <ion-input formControlName="setor" placeholder="Ex: Financeiro, RH, TI..."></ion-input>
+      </ion-item>
+      <div class="error-msg" *ngIf="f['setor'].touched && f['setor'].invalid">
+        Campo obrigatório
+      </div>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Título do Chamado <span class="obrigatorio">*</span></ion-label>
+        <ion-input formControlName="titulo" placeholder="Resumo do problema"></ion-input>
+      </ion-item>
+      <div class="error-msg" *ngIf="f['titulo'].touched && f['titulo'].invalid">
+        Campo obrigatório
+      </div>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Descrição <span class="obrigatorio">*</span></ion-label>
+        <ion-textarea formControlName="descricao" rows="4" placeholder="Descreva o problema detalhadamente..."></ion-textarea>
+      </ion-item>
+      <div class="error-msg" *ngIf="f['descricao'].touched && f['descricao'].invalid">
+        Campo obrigatório
+      </div>
+
+      <div class="selector-label">Prioridade <span class="obrigatorio">*</span></div>
+      <ion-segment formControlName="prioridade" mode="ios">
+        <ion-segment-button value="baixa">
+          <ion-label>Baixa</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="media">
+          <ion-label>Média</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="alta">
+          <ion-label>Alta</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <ion-item lines="none" class="custom-input">
+        <ion-label position="stacked">Técnico Responsável <span class="obrigatorio">*</span></ion-label>
+        <ion-select formControlName="tecnicoResponsavel" placeholder="Selecione um técnico">
+          <ion-select-option *ngFor="let t of tecnicos" [value]="t.nome">{{ t.nome }}</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <div class="error-msg" *ngIf="f['tecnicoResponsavel'].touched && f['tecnicoResponsavel'].invalid">
+        Selecione um técnico
+      </div>
+
+      <ion-button expand="block" type="submit" [disabled]="chamadoForm.invalid" class="submit-btn ion-margin-top">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Salvar Chamado
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-button routerLink="/menu">
+        <ion-icon slot="icon-only" name="home-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Resumo dos Chamados</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding resumo-content">
+
+  <div class="total-card">
+    <ion-icon name="documents-outline"></ion-icon>
+    <div>
+      <span class="total-num">{{ resumo.total }}</span>
+      <span class="total-label">Total de Chamados</span>
+    </div>
+  </div>
+
+  <div class="section-title">Por Status</div>
+  <div class="stats-grid">
+    <div class="stat-card aberto">
+      <ion-icon name="alert-circle-outline"></ion-icon>
+      <span class="num">{{ resumo.abertos }}</span>
+      <span class="label">Abertos</span>
+    </div>
+    <div class="stat-card em_andamento">
+      <ion-icon name="play-circle-outline"></ion-icon>
+      <span class="num">{{ resumo.emAndamento }}</span>
+      <span class="label">Em Andamento</span>
+    </div>
+    <div class="stat-card concluido">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <span class="num">{{ resumo.concluidos }}</span>
+      <span class="label">Concluídos</span>
+    </div>
+  </div>
+
+  <div class="section-title">Por Prioridade</div>
+  <div class="stats-grid">
+    <div class="stat-card alta">
+      <ion-icon name="arrow-up-circle-outline"></ion-icon>
+      <span class="num">{{ resumo.alta }}</span>
+      <span class="label">Alta</span>
+    </div>
+    <div class="stat-card media">
+      <ion-icon name="remove-circle-outline"></ion-icon>
+      <span class="num">{{ resumo.media }}</span>
+      <span class="label">Média</span>
+    </div>
+    <div class="stat-card baixa">
+      <ion-icon name="arrow-down-circle-outline"></ion-icon>
+      <span class="num">{{ resumo.baixa }}</span>
+      <span class="label">Baixa</span>
+    </div>
+  </div>
+
+</ion-content>
