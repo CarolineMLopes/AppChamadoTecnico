@@ -1,108 +1,91 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar color="primary">
+  <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/menu-usuario"></ion-back-button>
     </ion-buttons>
-    <ion-title>Abrir Chamado</ion-title>
+    <ion-title>Novo Chamado</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding form-content">
-  <form [formGroup]="chamadoForm" (ngSubmit)="salvar()">
-    <div class="form-container">
-
-      <!-- Solicitante (pré-preenchido) -->
-      <div class="field-group">
-        <div class="field-label">Solicitante <span class="required">*</span></div>
-        <ion-item lines="none" class="custom-input">
-          <ion-input formControlName="solicitante" placeholder="Seu nome"></ion-input>
-        </ion-item>
-        <div class="error-msg" *ngIf="f['solicitante'].touched && f['solicitante'].invalid">
-          Campo obrigatório
-        </div>
+<ion-content class="premium-content">
+  <div class="header-gradient user-grad"></div>
+  
+  <div class="content-wrapper fade-in">
+    <div class="form-header">
+      <div class="icon-circle">
+        <ion-icon name="add-circle"></ion-icon>
       </div>
-
-      <!-- Setor -->
-      <div class="field-group">
-        <div class="field-label">Setor <span class="required">*</span></div>
-        <ion-item lines="none" class="custom-input">
-          <ion-select formControlName="setor" placeholder="Selecione seu setor" interface="action-sheet">
-            <ion-select-option *ngFor="let s of setores" [value]="s">{{ s }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <div class="error-msg" *ngIf="f['setor'].touched && f['setor'].invalid">
-          Selecione um setor
-        </div>
-      </div>
-
-      <!-- Título -->
-      <div class="field-group">
-        <div class="field-label">Título do Chamado <span class="required">*</span></div>
-        <ion-item lines="none" class="custom-input">
-          <ion-input formControlName="titulo" placeholder="Resumo do problema"></ion-input>
-        </ion-item>
-        <div class="error-msg" *ngIf="f['titulo'].touched && f['titulo'].invalid">
-          Campo obrigatório
-        </div>
-      </div>
-
-      <!-- Descrição -->
-      <div class="field-group">
-        <div class="field-label">Descrição do Problema <span class="required">*</span></div>
-        <ion-item lines="none" class="custom-input textarea-item">
-          <ion-textarea
-            formControlName="descricao"
-            rows="5"
-            placeholder="Descreva detalhadamente o problema...">
-          </ion-textarea>
-        </ion-item>
-        <div class="error-msg" *ngIf="f['descricao'].touched && f['descricao'].invalid">
-          Campo obrigatório
-        </div>
-      </div>
-
-      <!-- Prioridade -->
-      <div class="field-group">
-        <div class="field-label">Prioridade <span class="required">*</span></div>
-        <div class="priority-grid">
-          <label
-            *ngFor="let p of [
-              {value: 'baixa',   label: 'Baixa',   color: 'success'},
-              {value: 'media',   label: 'Média',   color: 'warning'},
-              {value: 'alta',    label: 'Alta',    color: 'danger'},
-              {value: 'urgente', label: 'Urgente', color: 'danger'}
-            ]"
-            class="priority-option"
-            [class.selected]="f['prioridade'].value === p.value"
-            [attr.data-color]="p.color">
-            <input type="radio" formControlName="prioridade" [value]="p.value" hidden>
-            <span>{{ p.label }}</span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Técnico -->
-      <div class="field-group">
-        <div class="field-label">Técnico Responsável <span class="required">*</span></div>
-        <ion-item lines="none" class="custom-input">
-          <ion-select formControlName="tecnicoResponsavel" placeholder="Selecione um técnico" interface="action-sheet">
-            <ion-select-option *ngFor="let t of tecnicos" [value]="t.nome">{{ t.nome }}</ion-select-option>
-          </ion-select>
-        </ion-item>
-        <div class="error-msg" *ngIf="f['tecnicoResponsavel'].touched && f['tecnicoResponsavel'].invalid">
-          Selecione um técnico
-        </div>
-      </div>
-
-      <ion-button
-        expand="block"
-        type="submit"
-        [disabled]="chamadoForm.invalid"
-        class="submit-btn">
-        <ion-icon slot="start" name="send-outline"></ion-icon>
-        Enviar Chamado
-      </ion-button>
-
+      <h2>Abertura de Chamado</h2>
+      <p>Explique o que está acontecendo para que possamos ajudar.</p>
     </div>
-  </form>
+
+    <form [formGroup]="chamadoForm" (ngSubmit)="salvar()">
+      <div class="premium-card form-card">
+        
+        <div class="input-section">
+          <label class="field-label">SOLICITANTE <span class="req">*</span></label>
+          <div class="input-wrapper readonly">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input formControlName="solicitante" readonly></ion-input>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">SETOR <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['setor'].touched && f['setor'].invalid">
+            <ion-icon name="business-outline"></ion-icon>
+            <ion-select formControlName="setor" placeholder="Selecione seu setor" interface="action-sheet">
+              <ion-select-option *ngFor="let s of setores" [value]="s">{{ s }}</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">TÍTULO DO CHAMADO <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['titulo'].touched && f['titulo'].invalid">
+            <ion-icon name="text-outline"></ion-icon>
+            <ion-input formControlName="titulo" placeholder="Ex: Impressora não liga"></ion-input>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">DESCRIÇÃO DETALHADA <span class="req">*</span></label>
+          <div class="input-wrapper textarea" [class.error]="f['descricao'].touched && f['descricao'].invalid">
+            <ion-textarea formControlName="descricao" rows="4" placeholder="Descreva o problema aqui..."></ion-textarea>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">PRIORIDADE <span class="req">*</span></label>
+          <ion-segment formControlName="prioridade" mode="ios" class="custom-segment priority-segment">
+            <ion-segment-button value="baixa">
+              <ion-label>BAIXA</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="media">
+              <ion-label>MÉDIA</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="alta">
+              <ion-label>ALTA</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">TÉCNICO PREFERENCIAL <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['tecnicoResponsavel'].touched && f['tecnicoResponsavel'].invalid">
+            <ion-icon name="construct-outline"></ion-icon>
+            <ion-select formControlName="tecnicoResponsavel" placeholder="Atribuir a..." interface="action-sheet">
+              <ion-select-option *ngFor="let t of tecnicos" [value]="t.nome">{{ t.nome }}</ion-select-option>
+            </ion-select>
+          </div>
+        </div>
+
+        <ion-button expand="block" type="submit" [disabled]="chamadoForm.invalid" class="gradient-btn ion-margin-top user-btn">
+          <ion-icon slot="start" name="send"></ion-icon>
+          <span>ENVIAR SOLICITAÇÃO</span>
+        </ion-button>
+
+      </div>
+    </form>
+  </div>
 </ion-content>

@@ -1,47 +1,80 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar color="primary">
-    <ion-title>Minha Área</ion-title>
+  <ion-toolbar>
+    <ion-title>Portal do Usuário</ion-title>
+    <ion-buttons slot="end">
+      <ion-chip class="premium-chip user">
+        <ion-icon name="person"></ion-icon>
+        <ion-label>Cliente</ion-label>
+      </ion-chip>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="menu-content">
-  <div class="menu-container">
-
-    <div class="welcome-banner user-banner">
-      <ion-icon name="person-circle-outline"></ion-icon>
-      <h2>Olá, {{ nomeUsuario }}!</h2>
-      <p>O que você precisa hoje?</p>
+<ion-content class="premium-content">
+  <div class="header-gradient user-grad"></div>
+  
+  <div class="content-wrapper fade-in">
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h1>Olá, {{ nomeUsuario }}</h1>
+        <p>Como podemos ajudar você hoje?</p>
+      </div>
+      <div class="hero-visual user-vis">
+        <ion-icon name="help-buoy"></ion-icon>
+      </div>
     </div>
 
-    <div class="menu-grid">
-
-      <button class="menu-card" (click)="irPara('/cadastrar-chamado')">
-        <div class="card-icon primary">
-          <ion-icon name="add-circle-outline"></ion-icon>
+    <div class="main-actions">
+      <div class="premium-card highlight-action" (click)="irPara('/cadastrar-chamado')">
+        <div class="action-flex">
+          <div class="icon-circle primary">
+            <ion-icon name="add"></ion-icon>
+          </div>
+          <div class="text-content">
+            <h3>Abrir Novo Chamado</h3>
+            <p>Relate um problema técnico agora</p>
+          </div>
         </div>
-        <span>Abrir Chamado</span>
-      </button>
-
-      <button class="menu-card" (click)="irPara('/acompanhar-chamado')">
-        <div class="card-icon success">
-          <ion-icon name="eye-outline"></ion-icon>
-        </div>
-        <span>Meus Chamados</span>
-      </button>
-
-      <button class="menu-card" (click)="irPara('/sobre')">
-        <div class="card-icon warning">
-          <ion-icon name="information-circle-outline"></ion-icon>
-        </div>
-        <span>Sobre o App</span>
-      </button>
-
+        <ion-button fill="clear" class="action-btn">
+          INICIAR <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        </ion-button>
+      </div>
     </div>
 
-    <ion-button expand="block" fill="outline" color="danger" (click)="sair()" class="sair-btn">
-      <ion-icon slot="start" name="log-out-outline"></ion-icon>
-      Sair
-    </ion-button>
+    <div class="section-header">
+      <h3>MINHAS ATIVIDADES</h3>
+      <div class="line"></div>
+    </div>
 
+    <div class="action-grid">
+      <div class="premium-card action-item" (click)="irPara('/acompanhar-chamado')">
+        <div class="icon-box success">
+          <ion-icon name="search"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Meus Chamados</h4>
+          <p>Acompanhe o status e atualizações</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+
+      <div class="premium-card action-item" (click)="irPara('/sobre')">
+        <div class="icon-box warning">
+          <ion-icon name="information-circle"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Sobre o Aplicativo</h4>
+          <p>Informações e versão do sistema</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <ion-button expand="block" fill="clear" color="danger" (click)="sair()" class="logout-link">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        SAIR DA CONTA
+      </ion-button>
+    </div>
   </div>
 </ion-content>

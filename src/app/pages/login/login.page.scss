@@ -1,30 +1,51 @@
 .login-content {
-  --background: linear-gradient(135deg, var(--ion-color-primary) 0%, var(--ion-color-primary-shade) 100%);
+  --background: #0f172a;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-background {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(124, 58, 237, 0.15) 0%, transparent 40%),
+              radial-gradient(circle at 70% 70%, rgba(244, 63, 94, 0.1) 0%, transparent 40%);
+  z-index: 0;
+  animation: rotate 30s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .login-wrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
   min-height: 100%;
-  padding: 24px;
+  padding: 30px;
 }
 
 .logo-section {
   text-align: center;
   margin-bottom: 40px;
-  color: white;
 
-  .logo-icon {
+  .logo-circle {
     width: 80px;
     height: 80px;
-    background: rgba(255,255,255,0.2);
+    background: var(--app-gradient);
     border-radius: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 0 auto 16px;
+    margin: 0 auto 20px;
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+    transform: rotate(-10deg);
 
     ion-icon {
       font-size: 40px;
@@ -32,48 +53,114 @@
     }
   }
 
-  h1 {
-    font-size: 24px;
-    font-weight: 700;
-    margin: 0 0 8px;
-  }
-
-  p {
-    font-size: 14px;
-    opacity: 0.85;
+  .app-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    color: white;
     margin: 0;
+    letter-spacing: -1px;
+  }
+
+  .app-subtitle {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    margin: 5px 0 0;
+    font-weight: 400;
   }
 }
 
-.form-card {
-  background: white;
-  border-radius: 20px;
-  padding: 24px;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+.glass-card {
+  background: rgba(30, 41, 59, 0.8) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  padding: 32px 24px !important;
+
+  .card-header {
+    margin-bottom: 24px;
+    h2 {
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+      margin: 0;
+    }
+    p {
+      color: var(--ion-color-medium);
+      font-size: 13px;
+      margin: 4px 0 0;
+    }
+  }
 }
 
-.input-item {
-  --background: #f4f5f8;
-  --border-radius: 12px;
-  --padding-start: 16px;
+.transparent-list {
+  background: transparent;
+  margin-bottom: 24px;
+}
+
+.input-wrapper {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
   margin-bottom: 16px;
-  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s;
+
+  &:focus-within {
+    border-color: var(--ion-color-primary);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+  }
+
+  ion-icon {
+    font-size: 20px;
+    color: var(--ion-color-medium);
+    margin-right: 12px;
+  }
+
+  ion-input {
+    --color: white;
+    --placeholder-color: #64748b;
+    font-weight: 500;
+  }
 }
 
-.login-btn {
-  margin-top: 8px;
-  --border-radius: 12px;
-  height: 48px;
-  font-size: 16px;
-  font-weight: 600;
+.gradient-btn {
+  --background: var(--app-gradient);
+  --border-radius: 16px;
+  height: 56px;
+  margin: 0;
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+
+  span {
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 14px;
+  }
 }
 
-.hint-text {
-  text-align: center;
-  font-size: 12px;
+.auth-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
   color: var(--ion-color-medium);
-  margin-top: 16px;
-  margin-bottom: 0;
+  font-size: 12px;
+
+  ion-icon {
+    font-size: 16px;
+  }
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 40px;
+  p {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 500;
+  }
 }

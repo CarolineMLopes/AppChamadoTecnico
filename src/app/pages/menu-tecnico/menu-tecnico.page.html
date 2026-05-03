@@ -1,51 +1,80 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar color="primary">
-    <ion-title>Área do Técnico</ion-title>
+  <ion-toolbar>
+    <ion-title>Portal do Técnico</ion-title>
     <ion-buttons slot="end">
-      <ion-chip color="light" class="tecnico-chip">
-        <ion-icon name="construct-outline"></ion-icon>
-        <ion-label>Técnico</ion-label>
+      <ion-chip class="premium-chip tech">
+        <ion-icon name="construct"></ion-icon>
+        <ion-label>Especialista</ion-label>
       </ion-chip>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="menu-content">
-  <div class="menu-container">
-
-    <div class="welcome-banner tecnico-banner">
-      <ion-icon name="construct-outline"></ion-icon>
-      <h2>Painel do Técnico</h2>
-      <p>Bem-vindo, {{ nomeUsuario }}</p>
+<ion-content class="premium-content">
+  <div class="header-gradient tech-grad"></div>
+  
+  <div class="content-wrapper fade-in">
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h1>Painel Técnico</h1>
+        <p>Olá, {{ nomeUsuario }}. Pronto para os atendimentos?</p>
+      </div>
+      <div class="hero-visual tech-vis">
+        <ion-icon name="hammer"></ion-icon>
+      </div>
     </div>
 
-    <div class="section-label">
-      <ion-icon name="options-outline"></ion-icon>
-      <span>Suporte e Operações</span>
-    </div>
-
-    <div class="menu-grid">
-
-      <button class="menu-card" (click)="irPara('/lista-chamados-tecnico')">
-        <div class="card-icon primary">
-          <ion-icon name="list-outline"></ion-icon>
+    <div class="main-actions">
+      <div class="premium-card highlight-action tech" (click)="irPara('/lista-chamados-tecnico')">
+        <div class="action-flex">
+          <div class="icon-circle primary">
+            <ion-icon name="briefcase"></ion-icon>
+          </div>
+          <div class="text-content">
+            <h3>Minha Fila de Trabalho</h3>
+            <p>Gerencie chamados abertos e pendentes</p>
+          </div>
         </div>
-        <span>Lista de Chamados</span>
-      </button>
-
-      <button class="menu-card" (click)="irPara('/cadastro-tecnico')">
-        <div class="card-icon success">
-          <ion-icon name="person-add-outline"></ion-icon>
-        </div>
-        <span>Cadastrar Técnico</span>
-      </button>
-
+        <ion-button fill="clear" class="action-btn">
+          ACESSAR LISTA <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        </ion-button>
+      </div>
     </div>
 
-    <ion-button expand="block" fill="outline" color="danger" (click)="sair()" class="sair-btn">
-      <ion-icon slot="start" name="log-out-outline"></ion-icon>
-      Sair
-    </ion-button>
+    <div class="section-header">
+      <h3>EQUIPE E SUPORTE</h3>
+      <div class="line"></div>
+    </div>
 
+    <div class="action-grid">
+      <div class="premium-card action-item" (click)="irPara('/cadastro-tecnico')">
+        <div class="icon-box success">
+          <ion-icon name="person-add"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Registrar Parceiro</h4>
+          <p>Cadastrar novos técnicos na equipe</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+
+      <div class="premium-card action-item" (click)="irPara('/sobre')">
+        <div class="icon-box warning">
+          <ion-icon name="information-circle"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Sobre o Aplicativo</h4>
+          <p>Informações e versão do sistema</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <ion-button expand="block" fill="clear" color="danger" (click)="sair()" class="logout-link">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        FINALIZAR EXPEDIENTE
+      </ion-button>
+    </div>
   </div>
 </ion-content>

@@ -1,50 +1,78 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar color="primary">
+  <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/lista-tecnicos"></ion-back-button>
     </ion-buttons>
-    <ion-title>Cadastro de Técnico</ion-title>
+    <ion-title>Novo Técnico</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
-  <form [formGroup]="tecnicoForm" (ngSubmit)="salvar()">
-    <div class="form-container">
-
-      <ion-item lines="none" class="custom-input">
-        <ion-label position="stacked">Nome <span class="obrigatorio">*</span></ion-label>
-        <ion-input formControlName="nome" placeholder="Nome completo do técnico"></ion-input>
-      </ion-item>
-      <div class="error-msg" *ngIf="f['nome'].touched && f['nome'].invalid">Campo obrigatório</div>
-
-      <ion-item lines="none" class="custom-input">
-        <ion-label position="stacked">Especialidade <span class="obrigatorio">*</span></ion-label>
-        <ion-select formControlName="especialidade" placeholder="Selecione a especialidade">
-          <ion-select-option *ngFor="let esp of especialidades" [value]="esp">{{ esp }}</ion-select-option>
-        </ion-select>
-      </ion-item>
-      <div class="error-msg" *ngIf="f['especialidade'].touched && f['especialidade'].invalid">Campo obrigatório</div>
-
-      <ion-item lines="none" class="custom-input">
-        <ion-label position="stacked">Contato <span class="obrigatorio">*</span></ion-label>
-        <ion-input formControlName="contato" placeholder="Ex: (11) 99999-9999"></ion-input>
-      </ion-item>
-      <div class="error-msg" *ngIf="f['contato'].touched && f['contato'].invalid">Campo obrigatório</div>
-
-      <div class="selector-label">Situação</div>
-      <ion-segment formControlName="situacao" mode="ios">
-        <ion-segment-button value="ativo">
-          <ion-label>Ativo</ion-label>
-        </ion-segment-button>
-        <ion-segment-button value="inativo">
-          <ion-label>Inativo</ion-label>
-        </ion-segment-button>
-      </ion-segment>
-
-      <ion-button expand="block" type="submit" [disabled]="tecnicoForm.invalid" class="submit-btn ion-margin-top">
-        <ion-icon slot="start" name="save-outline"></ion-icon>
-        Salvar Técnico
-      </ion-button>
+<ion-content class="premium-content">
+  <div class="header-gradient tech-grad"></div>
+  
+  <div class="content-wrapper fade-in">
+    <div class="form-header">
+      <div class="icon-circle">
+        <ion-icon name="person-add"></ion-icon>
+      </div>
+      <h2>Registro de Equipe</h2>
+      <p>Preencha os dados para cadastrar um novo profissional no sistema.</p>
     </div>
-  </form>
+
+    <form [formGroup]="tecnicoForm" (ngSubmit)="salvar()">
+      <div class="premium-card form-card">
+        
+        <div class="input-section">
+          <label class="field-label">NOME COMPLETO <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['nome'].touched && f['nome'].invalid">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input formControlName="nome" placeholder="Ex: João da Silva"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['nome'].touched && f['nome'].invalid">O nome é obrigatório</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">ESPECIALIDADE <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['especialidade'].touched && f['especialidade'].invalid">
+            <ion-icon name="construct-outline"></ion-icon>
+            <ion-select formControlName="especialidade" placeholder="Selecione..." interface="action-sheet">
+              <ion-select-option *ngFor="let esp of especialidades" [value]="esp">{{ esp }}</ion-select-option>
+            </ion-select>
+          </div>
+          <span class="error-text" *ngIf="f['especialidade'].touched && f['especialidade'].invalid">Selecione uma especialidade</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">CONTATO / WHATSAPP <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['contato'].touched && f['contato'].invalid">
+            <ion-icon name="logo-whatsapp"></ion-icon>
+            <ion-input formControlName="contato" placeholder="(00) 00000-0000" type="tel"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['contato'].touched && f['contato'].invalid">O contato é obrigatório</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">SITUAÇÃO DO CADASTRO</label>
+          <ion-segment formControlName="situacao" mode="ios" class="custom-segment">
+            <ion-segment-button value="ativo">
+              <ion-label>ATIVO</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="inativo">
+              <ion-label>INATIVO</ion-label>
+            </ion-segment-button>
+          </ion-segment>
+        </div>
+
+        <ion-button expand="block" type="submit" [disabled]="tecnicoForm.invalid" class="gradient-btn ion-margin-top">
+          <ion-icon slot="start" name="save"></ion-icon>
+          <span>CONFIRMAR CADASTRO</span>
+        </ion-button>
+
+      </div>
+    </form>
+    
+    <div class="form-footer">
+      <p>Campos marcados com <span class="req">*</span> são de preenchimento obrigatório.</p>
+    </div>
+  </div>
 </ion-content>

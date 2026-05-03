@@ -1,65 +1,113 @@
 <ion-header class="ion-no-border">
-  <ion-toolbar color="primary">
-    <ion-title>Área Administrativa</ion-title>
+  <ion-toolbar>
+    <ion-title>Portal Admin</ion-title>
     <ion-buttons slot="end">
-      <ion-chip color="light" class="admin-chip">
-        <ion-icon name="shield-checkmark-outline"></ion-icon>
-        <ion-label>Admin</ion-label>
+      <ion-chip class="premium-chip">
+        <ion-icon name="shield-checkmark"></ion-icon>
+        <ion-label>Master</ion-label>
       </ion-chip>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="menu-content">
-  <div class="menu-container">
-
-    <div class="welcome-banner admin-banner">
-      <ion-icon name="shield-checkmark-outline"></ion-icon>
-      <h2>Painel Administrativo</h2>
-      <p>Bem-vindo, {{ nomeUsuario }}</p>
+<ion-content class="premium-content">
+  <div class="header-gradient"></div>
+  
+  <div class="content-wrapper fade-in">
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h1>Dashboard</h1>
+        <p>Olá, {{ nomeUsuario }}. Gerencie o sistema aqui.</p>
+      </div>
+      <div class="hero-visual">
+        <ion-icon name="analytics"></ion-icon>
+      </div>
     </div>
 
-    <div class="section-label">
-      <ion-icon name="lock-closed-outline"></ion-icon>
-      <span>Acesso exclusivo — Administrador</span>
+    <div class="stats-mini-grid">
+      <div class="mini-card" (click)="irPara('/resumo')">
+        <ion-icon name="trending-up" class="primary"></ion-icon>
+        <div class="mini-text">
+          <span class="label">Indicadores</span>
+          <span class="value">Métricas</span>
+        </div>
+      </div>
+      <div class="mini-card" (click)="irPara('/home')">
+        <ion-icon name="notifications" class="danger"></ion-icon>
+        <div class="mini-text">
+          <span class="label">Chamados</span>
+          <span class="value">Listagem</span>
+        </div>
+      </div>
     </div>
 
-    <div class="menu-grid">
-
-      <button class="menu-card" (click)="irPara('/home')">
-        <div class="card-icon danger">
-          <ion-icon name="list-outline"></ion-icon>
-        </div>
-        <span>Todos os Chamados</span>
-      </button>
-
-      <button class="menu-card" (click)="irPara('/resumo')">
-        <div class="card-icon primary">
-          <ion-icon name="pie-chart-outline"></ion-icon>
-        </div>
-        <span>Resumo / Dashboard</span>
-      </button>
-
-      <button class="menu-card" (click)="irPara('/lista-tecnicos')">
-        <div class="card-icon success">
-          <ion-icon name="people-outline"></ion-icon>
-        </div>
-        <span>Lista de Técnicos</span>
-      </button>
-
-      <button class="menu-card" (click)="irPara('/cadastro-tecnico')">
-        <div class="card-icon warning">
-          <ion-icon name="person-add-outline"></ion-icon>
-        </div>
-        <span>Cadastrar Técnico</span>
-      </button>
-
+    <div class="section-header">
+      <h3>GERENCIAMENTO</h3>
+      <div class="line"></div>
     </div>
 
-    <ion-button expand="block" fill="outline" color="danger" (click)="sair()" class="sair-btn">
-      <ion-icon slot="start" name="log-out-outline"></ion-icon>
-      Sair
-    </ion-button>
+    <div class="action-grid">
+      <div class="premium-card action-item" (click)="irPara('/home')">
+        <div class="icon-box danger">
+          <ion-icon name="list"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Visualizar Chamados</h4>
+          <p>Filtros por status e prioridade</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
 
+      <div class="premium-card action-item" (click)="irPara('/resumo')">
+        <div class="icon-box primary">
+          <ion-icon name="pie-chart"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Resumo do Sistema</h4>
+          <p>Dashboard com estatísticas gerais</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+
+      <div class="premium-card action-item" (click)="irPara('/lista-tecnicos')">
+        <div class="icon-box success">
+          <ion-icon name="people"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Lista de Técnicos</h4>
+          <p>Visualizar e excluir registros</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+
+      <div class="premium-card action-item" (click)="irPara('/cadastro-tecnico')">
+        <div class="icon-box warning">
+          <ion-icon name="person-add"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Novo Técnico</h4>
+          <p>Inserir técnicos no sistema</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+
+      <div class="premium-card action-item" (click)="irPara('/sobre')">
+        <div class="icon-box info">
+          <ion-icon name="information-circle"></ion-icon>
+        </div>
+        <div class="text-box">
+          <h4>Sobre o Aplicativo</h4>
+          <p>Informações e versão do sistema</p>
+        </div>
+        <ion-icon name="chevron-forward" class="arrow"></ion-icon>
+      </div>
+    </div>
+
+    <div class="footer-actions">
+      <ion-button expand="block" fill="clear" color="danger" (click)="sair()" class="logout-link">
+        <ion-icon slot="start" name="log-out-outline"></ion-icon>
+        ENCERRAR SESSÃO COM SEGURANÇA
+      </ion-button>
+    </div>
   </div>
 </ion-content>

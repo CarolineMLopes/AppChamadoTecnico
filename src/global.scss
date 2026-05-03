@@ -1,14 +1,3 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -18,20 +7,125 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Optional CSS utils */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Forçar Tema Escuro sempre */
+@import "@ionic/angular/css/palettes/dark.always.css";
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import "@ionic/angular/css/palettes/dark.system.css";
+/* --- Global Premium Styles (Forced Dark) --- */
+
+:root {
+  --app-gradient: linear-gradient(135deg, #7c3aed 0%, #f43f5e 100%);
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  
+  /* Garantir que as cores de fundo sejam escuras por padrão */
+  --ion-background-color: #0f172a;
+  --ion-text-color: #f8fafc;
+  --ion-color-light: #1e293b;
+  --ion-color-light-rgb: 30, 41, 59;
+}
+
+* {
+  font-family: 'Outfit', sans-serif !important;
+}
+
+ion-content {
+  --background: #0f172a;
+}
+
+/* Glassmorphism Header */
+ion-header {
+  &.ion-no-border {
+    ion-toolbar {
+      --background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      
+      ion-title {
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #ffffff;
+      }
+
+      ion-buttons ion-back-button {
+        --color: #ffffff;
+      }
+    }
+  }
+}
+
+/* Premium Cards */
+.premium-card {
+  background: #1e293b;
+  border-radius: 24px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--glass-border);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Custom Buttons */
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: 0 4px 12px rgba(124, 58, 237, 0.2);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  height: 52px;
+  
+  &.button-solid {
+    --background: var(--app-gradient);
+    --color: #ffffff;
+  }
+}
+
+/* Form Inputs */
+.custom-input {
+  --background: rgba(255, 255, 255, 0.05);
+  --color: #ffffff;
+  --border-radius: 16px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+
+  &.item-has-focus {
+    border-color: var(--ion-color-primary);
+  }
+}
+
+/* Animation Utilities */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Badges */
+ion-badge {
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --padding-top: 5px;
+  --padding-bottom: 5px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+}

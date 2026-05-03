@@ -1,102 +1,146 @@
-.form-content {
-  --background: #f4f5f8;
+.premium-content {
+  --background: #0f172a;
 }
 
-.form-container {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-bottom: 24px;
+.user-grad {
+  height: 180px;
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
 }
 
-.field-group {
-  .field-label {
+.content-wrapper {
+  padding: 20px;
+  margin-top: -120px;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 25px;
+  color: white;
+
+  .icon-circle {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    ion-icon {
+      font-size: 32px;
+      color: white;
+    }
+  }
+
+  h2 {
+    font-weight: 800;
+    font-size: 24px;
+    margin: 0;
+    letter-spacing: -0.5px;
+  }
+
+  p {
     font-size: 13px;
+    opacity: 0.9;
+    margin: 5px 0 0;
+  }
+}
+
+.form-card {
+  padding: 25px !important;
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.input-section {
+  margin-bottom: 20px;
+
+  .field-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+
+    .req { color: #ef4444; }
+  }
+}
+
+.input-wrapper {
+  background: #0f172a;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+
+  &.readonly {
+    background: #0f172a;
+    opacity: 0.5;
+  }
+
+  &.textarea {
+    align-items: flex-start;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  &.error {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.05);
+    ion-icon { color: #ef4444; }
+  }
+
+  &:focus-within {
+    border-color: #06b6d4;
+    background: #0f172a;
+    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
+  }
+
+  ion-icon {
+    font-size: 20px;
+    color: #475569;
+    margin-right: 12px;
+  }
+
+  ion-input, ion-select, ion-textarea {
+    --padding-start: 0;
     font-weight: 600;
-    color: var(--ion-color-dark);
-    margin-bottom: 6px;
-    padding-left: 4px;
-
-    .required {
-      color: var(--ion-color-danger);
-      margin-left: 2px;
-    }
-  }
-
-  .error-msg {
-    font-size: 12px;
-    color: var(--ion-color-danger);
-    padding: 4px 4px 0;
+    color: #ffffff;
+    font-size: 15px;
   }
 }
 
-.custom-input {
-  --background: white;
-  --border-radius: 12px;
-  --padding-start: 14px;
-  --padding-end: 14px;
+.custom-segment {
+  background: #0f172a;
+  padding: 4px;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-}
 
-.textarea-item {
-  --padding-top: 10px;
-  --padding-bottom: 10px;
-  align-items: flex-start;
-}
-
-.priority-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-
-  .priority-option {
-    background: white;
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-    cursor: pointer;
-    border: 2px solid transparent;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    transition: all 0.15s;
-
-    span {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ion-color-medium);
-    }
-
-    &.selected {
-      border-color: var(--ion-color-primary);
-      background: #eef2ff;
-
-      span {
-        color: var(--ion-color-primary);
-      }
-
-      &[data-color="success"] {
-        border-color: var(--ion-color-success);
-        background: #f0fdf4;
-        span { color: var(--ion-color-success); }
-      }
-
-      &[data-color="warning"] {
-        border-color: var(--ion-color-warning);
-        background: #fffbeb;
-        span { color: #b45309; }
-      }
-
-      &[data-color="danger"] {
-        border-color: var(--ion-color-danger);
-        background: #fff1f2;
-        span { color: var(--ion-color-danger); }
-      }
-    }
+  ion-segment-button {
+    --indicator-color: #1e293b;
+    --color: #64748b;
+    --color-checked: #22d3ee;
+    font-weight: 700;
+    font-size: 11px;
+    min-height: 40px;
   }
 }
 
-.submit-btn {
-  --border-radius: 12px;
-  height: 50px;
-  margin-top: 8px;
+.gradient-btn.user-btn {
+  --background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --border-radius: 14px;
+  height: 56px;
+  margin-top: 30px;
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+
+  span {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
 }

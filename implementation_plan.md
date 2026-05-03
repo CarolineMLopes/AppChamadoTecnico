@@ -88,7 +88,8 @@ atualizarStatus(id: number, status: string, observacao: string) {
 Menu Usuário
 Login -> Menu Usuário
         --> Cadastrar Chamado (Abertura de nova solicitação)   
-        --> Acompanhar Meus Chamados (Visualizar status e interações do técnico)      
+        --> Acompanhar Meus Chamados (Visualizar status e interações do técnico) 
+        --> Sobre (Informações sobre o desenvolvedor e o projeto)     
         --> Sair (Encerrar sessão) 
 
 Menu Técnico
@@ -97,7 +98,8 @@ Login -> Menu Técnico
           --> Visualizar Detalhes (Dados completos do problema)   
           --> Aceitar Atendimento (Mudar status para "Em atendimento")   
           --> Atualizar Status / Concluir (Finalizar com observações)   
-        --> Cadastrar Técnico (Permissão para registrar parceiros de equipe)      
+        --> Cadastrar Técnico (Permissão para registrar parceiros de equipe)
+        --> Sobre (Informações sobre o desenvolvedor e o projeto)     
         --> Sair 
 
 Menu Administrador
@@ -105,7 +107,8 @@ Login -> Menu Administrador
         --> Visualizar Todos os Chamados (Filtros por status/prioridade)   
         --> Resumo dos Chamados (Dashboard com indicadores e totais)   
         --> Lista de Técnicos (Visualizar e excluir registros)   
-        --> Cadastrar Técnico (Inserir novos técnicos no sistema)     
+        --> Cadastrar Técnico (Inserir novos técnicos no sistema) 
+        --> Sobre (Informações sobre o desenvolvedor e o projeto)    
         --> Sair 
 
 
