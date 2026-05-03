@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NavController, ToastController } from '@ionic/angular';
 import { ChamadoService } from '../../services/chamado.service';
 import { AuthService } from '../../services/auth.service';
+import { Tecnico } from '../../models/tecnico.model';
 
 @Component({
   selector: 'app-cadastrar-chamado',
@@ -12,6 +13,7 @@ import { AuthService } from '../../services/auth.service';
 })
 export class CadastrarChamadoPage implements OnInit {
   chamadoForm: FormGroup;
+  tecnicos: Tecnico[] = [];
 
   setores = ['Administrativo', 'Comercial', 'Financeiro', 'RH', 'TI', 'Operações', 'Marketing', 'Jurídico', 'Outro'];
 
@@ -27,11 +29,14 @@ export class CadastrarChamadoPage implements OnInit {
       setor:       ['', Validators.required],
       titulo:      ['', Validators.required],
       descricao:   ['', Validators.required],
-      prioridade:  ['media', Validators.required]
+      prioridade:  ['media', Validators.required],
+      tecnicoResponsavel: ['', Validators.required]
     });
   }
 
   ngOnInit() {
+    this.tecnicos = this.chamadoService.getTecnicos().filter(t => t.situacao === 'ativo');
+    
     // Pré-preenche solicitante com o nome do usuário logado
     const nome = this.authService.getNome();
     if (nome) {

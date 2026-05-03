@@ -88,8 +88,7 @@ atualizarStatus(id: number, status: string, observacao: string) {
 Menu Usuário
 Login -> Menu Usuário
         --> Cadastrar Chamado (Abertura de nova solicitação)   
-        --> Acompanhar Meus Chamados (Visualizar status e interações do técnico)   
-        --> Sobre o Aplicativo (Informações do projeto)   
+        --> Acompanhar Meus Chamados (Visualizar status e interações do técnico)      
         --> Sair (Encerrar sessão) 
 
 Menu Técnico

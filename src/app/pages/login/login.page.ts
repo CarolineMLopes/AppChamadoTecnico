@@ -29,7 +29,7 @@ export class LoginPage {
     } else if (perfil === 'user') {
       this.navCtrl.navigateRoot('/menu-usuario');
     } else if (perfil === 'tecnico') {
-      this.navCtrl.navigateRoot('/lista-chamados-tecnico');
+      this.navCtrl.navigateRoot('/menu-tecnico');
     } else {
       this.mostrarErro('Usuário ou senha incorretos.');
     }

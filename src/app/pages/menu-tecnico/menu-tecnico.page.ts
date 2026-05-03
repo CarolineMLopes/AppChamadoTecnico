@@ -1,19 +1,28 @@
 import { Component } from '@angular/core';
-import { NavController, AlertController } from '@ionic/angular';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { NavController, AlertController, IonicModule } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-menu',
-  templateUrl: './menu.page.html',
-  styleUrls: ['./menu.page.scss'],
-  standalone: false
+  selector: 'app-menu-tecnico',
+  templateUrl: './menu-tecnico.page.html',
+  styleUrls: ['./menu-tecnico.page.scss'],
+  standalone: true,
+  imports: [CommonModule, FormsModule, IonicModule]
 })
-export class MenuPage {
+export class MenuTecnicoPage {
+  nomeUsuario: string | null = null;
+
   constructor(
     private navCtrl: NavController,
     private alertCtrl: AlertController,
     private authService: AuthService
   ) {}
+
+  ionViewWillEnter() {
+    this.nomeUsuario = this.authService.getNome();
+  }
 
   irPara(rota: string) {
     this.navCtrl.navigateForward(rota);

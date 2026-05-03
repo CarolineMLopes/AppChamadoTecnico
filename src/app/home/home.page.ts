@@ -31,7 +31,7 @@ export class HomePage {
   }
 
   novoChamado() {
-    this.navCtrl.navigateForward(['/novo-chamado']);
+    this.navCtrl.navigateForward(['/cadastrar-chamado']);
   }
 
   async excluir(id: string) {

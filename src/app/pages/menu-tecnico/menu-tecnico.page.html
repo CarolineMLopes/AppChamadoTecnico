@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Área do Técnico</ion-title>
+    <ion-buttons slot="end">
+      <ion-chip color="light" class="tecnico-chip">
+        <ion-icon name="construct-outline"></ion-icon>
+        <ion-label>Técnico</ion-label>
+      </ion-chip>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+  <div class="menu-container">
+
+    <div class="welcome-banner tecnico-banner">
+      <ion-icon name="construct-outline"></ion-icon>
+      <h2>Painel do Técnico</h2>
+      <p>Bem-vindo, {{ nomeUsuario }}</p>
+    </div>
+
+    <div class="section-label">
+      <ion-icon name="options-outline"></ion-icon>
+      <span>Suporte e Operações</span>
+    </div>
+
+    <div class="menu-grid">
+
+      <button class="menu-card" (click)="irPara('/lista-chamados-tecnico')">
+        <div class="card-icon primary">
+          <ion-icon name="list-outline"></ion-icon>
+        </div>
+        <span>Lista de Chamados</span>
+      </button>
+
+      <button class="menu-card" (click)="irPara('/cadastro-tecnico')">
+        <div class="card-icon success">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+        <span>Cadastrar Técnico</span>
+      </button>
+
+    </div>
+
+    <ion-button expand="block" fill="outline" color="danger" (click)="sair()" class="sair-btn">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Sair
+    </ion-button>
+
+  </div>
+</ion-content>

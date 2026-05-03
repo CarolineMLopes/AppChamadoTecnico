@@ -81,6 +81,19 @@
         </div>
       </div>
 
+      <!-- Técnico -->
+      <div class="field-group">
+        <div class="field-label">Técnico Responsável <span class="required">*</span></div>
+        <ion-item lines="none" class="custom-input">
+          <ion-select formControlName="tecnicoResponsavel" placeholder="Selecione um técnico" interface="action-sheet">
+            <ion-select-option *ngFor="let t of tecnicos" [value]="t.nome">{{ t.nome }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+        <div class="error-msg" *ngIf="f['tecnicoResponsavel'].touched && f['tecnicoResponsavel'].invalid">
+          Selecione um técnico
+        </div>
+      </div>
+
       <ion-button
         expand="block"
         type="submit"

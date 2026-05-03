@@ -1,5 +1,5 @@
 .menu-content {
-  --background: #f4f5f8;
+  --background: #f0f2f8;
 }
 
 .menu-container {
@@ -10,7 +10,6 @@
 }
 
 .welcome-banner {
-  background: var(--ion-color-primary);
   border-radius: 16px;
   padding: 24px;
   text-align: center;
@@ -30,7 +29,28 @@
   p {
     font-size: 13px;
     margin: 0;
-    opacity: 0.85;
+    opacity: 0.9;
+  }
+}
+
+.tecnico-banner {
+  background: linear-gradient(135deg, #023e8a, #0077b6);
+  box-shadow: 0 4px 16px rgba(0, 119, 182, 0.35);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 0 4px;
+
+  ion-icon {
+    font-size: 14px;
   }
 }
 
@@ -49,13 +69,13 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s;
 
   &:active {
     transform: scale(0.96);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   }
 
   .card-icon {
@@ -72,11 +92,8 @@
     }
 
     &.primary   { background: var(--ion-color-primary); }
-    &.danger    { background: var(--ion-color-danger); }
     &.success   { background: var(--ion-color-success); }
     &.warning   { background: var(--ion-color-warning); }
-    &.tertiary  { background: var(--ion-color-tertiary); }
-    &.medium    { background: var(--ion-color-medium); }
   }
 
   span {
@@ -91,4 +108,10 @@
   --border-radius: 12px;
   height: 48px;
   margin-top: 4px;
+}
+
+.tecnico-chip {
+  margin-right: 8px;
+  font-size: 12px;
+  font-weight: 600;
 }
