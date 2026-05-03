@@ -8,34 +8,20 @@ import { Tecnico } from '../models/tecnico.model';
 export class ChamadoService {
   private chamados: Chamado[] = [
     {
-      id: '1',
-      solicitante: 'João Silva',
-      setor: 'Financeiro',
-      titulo: 'Computador não liga',
-      descricao: 'O computador do setor financeiro não está ligando após queda de energia.',
-      prioridade: 'alta',
-      status: 'aberto',
-      dataAbertura: new Date(),
-      tecnicoResponsavel: 'Carlos Souza'
-    },
-    {
-      id: '2',
-      solicitante: 'Maria Oliveira',
-      setor: 'RH',
-      titulo: 'Impressora com atolamento',
-      descricao: 'Impressora apresenta atolamento de papel constante, impossibilitando impressões.',
+      id: 'teste-tecnico-1',
+      solicitante: 'Usuário de Teste',
+      setor: 'Administrativo',
+      titulo: 'Erro ao acessar impressora de rede',
+      descricao: 'A estação não consegue localizar a impressora compartilhada do setor.',
       prioridade: 'media',
-      status: 'em_andamento',
-      dataAbertura: new Date(Date.now() - 86400000),
-      tecnicoResponsavel: 'Ana Lima',
-      observacao: 'Verificado o rolete de alimentação, aguardando peça de reposição.'
+      dataAbertura: new Date(),
+      tecnicoResponsavel: 'Técnico Padrão',
+      status: 'aberto',
+      observacao: 'Chamado criado automaticamente para teste do fluxo técnico.'
     }
   ];
 
-  private tecnicos: Tecnico[] = [
-    { id: '1', nome: 'Carlos Souza', especialidade: 'Hardware', contato: '(11) 99999-1111', situacao: 'ativo' },
-    { id: '2', nome: 'Ana Lima', especialidade: 'Software', contato: '(11) 99999-2222', situacao: 'ativo' }
-  ];
+  private tecnicos: Tecnico[] = [];
 
   // ---- Chamados ----
 

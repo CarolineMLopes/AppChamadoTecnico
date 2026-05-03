@@ -16,7 +16,7 @@
       <ion-badge [color]="getPriorityColor(chamado.prioridade)" class="priority-badge">
         PRIORIDADE {{ chamado.prioridade | uppercase }}
       </ion-badge>
-      <ion-badge [color]="chamado.status === 'aberto' ? 'primary' : 'warning'" class="status-badge">
+      <ion-badge [color]="getStatusColor(chamado.status)" class="status-badge">
         {{ formatStatus(chamado.status) }}
       </ion-badge>
     </div>
@@ -95,6 +95,13 @@
       <ion-button expand="block" color="success" (click)="concluirChamado()" class="ion-margin-top">
         <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
         Concluir Chamado
+      </ion-button>
+    </div>
+
+    <div class="action-section" *ngIf="chamado.status === 'aberto' || chamado.status === 'em_andamento'">
+      <ion-button expand="block" color="danger" fill="outline" (click)="cancelarChamado()">
+        <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+        Cancelar Pedido
       </ion-button>
     </div>
 

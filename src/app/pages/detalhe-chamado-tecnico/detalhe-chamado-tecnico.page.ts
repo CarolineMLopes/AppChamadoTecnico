@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController, ToastController } from '@ionic/angular';
+import { AlertController, NavController, ToastController } from '@ionic/angular';
 import { ChamadoService } from '../../services/chamado.service';
 import { Chamado } from '../../models/chamado.model';
 
@@ -19,6 +19,7 @@ export class DetalheChamadoTecnicoPage implements OnInit {
     private route: ActivatedRoute,
     private chamadoService: ChamadoService,
     private navCtrl: NavController,
+    private alertCtrl: AlertController,
     private toastCtrl: ToastController
   ) {}
 
@@ -52,6 +53,42 @@ export class DetalheChamadoTecnicoPage implements OnInit {
     this.navCtrl.back();
   }
 
+  async cancelarChamado() {
+    if (!this.chamado) return;
+
+    const alert = await this.alertCtrl.create({
+      header: 'Cancelar Chamado',
+      message: 'Informe o motivo do cancelamento para continuar.',
+      inputs: [
+        {
+          type: 'textarea',
+          name: 'motivo',
+          placeholder: 'Descreva o motivo do cancelamento...'
+        }
+      ],
+      buttons: [
+        { text: 'Não', role: 'cancel' },
+        {
+          text: 'Sim, cancelar',
+          role: 'destructive',
+          handler: (data) => {
+            const obs = (data?.motivo || '').trim();
+            if (!obs) {
+              this.showToast('A observação é obrigatória para cancelar o chamado.', 'danger');
+              return false;
+            }
+            this.chamadoService.atualizarStatus(this.chamado!.id, 'cancelado', obs);
+            this.showToast('Chamado cancelado com sucesso!', 'danger');
+            this.navCtrl.back();
+            return true;
+          }
+        }
+      ]
+    });
+
+    await alert.present();
+  }
+
   private async showToast(message: string, color: string) {
     const toast = await this.toastCtrl.create({
       message,
@@ -69,6 +106,16 @@ export class DetalheChamadoTecnicoPage implements OnInit {
       case 'media': return 'warning';
       case 'baixa': return 'success';
       default:      return 'medium';
+    }
+  }
+
+  getStatusColor(status: string): string {
+    switch (status) {
+      case 'aberto':       return 'primary';
+      case 'em_andamento': return 'warning';
+      case 'concluido':    return 'success';
+      case 'cancelado':    return 'danger';
+      default:             return 'medium';
     }
   }
 
