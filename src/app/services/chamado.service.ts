@@ -63,7 +63,7 @@ export class ChamadoService {
     }
   }
 
-  atualizarStatus(id: string, status: Chamado['status'], observacao: string): void {
+  atualizarStatus(id: string, status: 'aberto' | 'em_andamento' | 'concluido' | 'cancelado', observacao: string): void {
     const chamado = this.chamados.find(c => c.id === id);
     if (chamado) {
       chamado.status = status;
@@ -104,9 +104,11 @@ export class ChamadoService {
     const abertos = this.chamados.filter(c => c.status === 'aberto').length;
     const emAndamento = this.chamados.filter(c => c.status === 'em_andamento').length;
     const concluidos = this.chamados.filter(c => c.status === 'concluido').length;
+    const cancelados = this.chamados.filter(c => c.status === 'cancelado').length;
     const alta = this.chamados.filter(c => c.prioridade === 'alta').length;
+    const urgente = this.chamados.filter(c => c.prioridade === 'urgente').length;
     const media = this.chamados.filter(c => c.prioridade === 'media').length;
     const baixa = this.chamados.filter(c => c.prioridade === 'baixa').length;
-    return { total, abertos, emAndamento, concluidos, alta, media, baixa };
+    return { total, abertos, emAndamento, concluidos, cancelados, alta, urgente, media, baixa };
   }
 }

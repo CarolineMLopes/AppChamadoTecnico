@@ -75,8 +75,9 @@ export class DetalheChamadoTecnicoPage implements OnInit {
   formatStatus(status: string): string {
     const map: Record<string, string> = {
       aberto:       'Aberto',
-      em_andamento: 'Em Andamento',
-      concluido:    'Concluído'
+      em_andamento: 'Em Atendimento',
+      concluido:    'Concluído',
+      cancelado:    'Cancelado'
     };
     return map[status] || status;
   }

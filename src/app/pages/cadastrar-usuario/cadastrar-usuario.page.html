@@ -1,0 +1,105 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Criar Conta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="premium-content">
+  <div class="header-gradient user-grad"></div>
+
+  <div class="content-wrapper fade-in">
+    <div class="form-header">
+      <div class="icon-circle">
+        <ion-icon name="person-add"></ion-icon>
+      </div>
+      <h2>Novo Cadastro</h2>
+      <p>Preencha os dados abaixo para criar sua conta.</p>
+    </div>
+
+    <form [formGroup]="usuarioForm" (ngSubmit)="salvar()">
+      <div class="premium-card form-card">
+
+        <div class="input-section">
+          <label class="field-label">NOME COMPLETO <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['nome'].touched && f['nome'].invalid">
+            <ion-icon name="person-outline"></ion-icon>
+            <ion-input formControlName="nome" placeholder="Ex: Maria da Silva"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['nome'].touched && f['nome'].invalid">O nome é obrigatório</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">E-MAIL <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['email'].touched && f['email'].invalid">
+            <ion-icon name="mail-outline"></ion-icon>
+            <ion-input formControlName="email" placeholder="exemplo@email.com" type="email"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['email'].touched && f['email'].errors?.['required']">O e-mail é obrigatório</span>
+          <span class="error-text" *ngIf="f['email'].touched && f['email'].errors?.['email']">Informe um e-mail válido</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">TELEFONE <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['telefone'].touched && f['telefone'].invalid">
+            <ion-icon name="call-outline"></ion-icon>
+            <ion-input formControlName="telefone" placeholder="(00) 00000-0000" type="tel"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['telefone'].touched && f['telefone'].invalid">O telefone é obrigatório</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">DEPARTAMENTO <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['departamento'].touched && f['departamento'].invalid">
+            <ion-icon name="business-outline"></ion-icon>
+            <ion-select formControlName="departamento" placeholder="Selecione..." interface="action-sheet">
+              <ion-select-option *ngFor="let dep of departamentos" [value]="dep">{{ dep }}</ion-select-option>
+            </ion-select>
+          </div>
+          <span class="error-text" *ngIf="f['departamento'].touched && f['departamento'].invalid">Selecione um departamento</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">USUÁRIO <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['usuario'].touched && f['usuario'].invalid">
+            <ion-icon name="at-outline"></ion-icon>
+            <ion-input formControlName="usuario" placeholder="Nome de usuário para login"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['usuario'].touched && f['usuario'].invalid">O usuário é obrigatório</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">SENHA <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['senha'].touched && f['senha'].invalid">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input formControlName="senha" type="password" placeholder="Mínimo 6 caracteres"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['senha'].touched && f['senha'].errors?.['required']">A senha é obrigatória</span>
+          <span class="error-text" *ngIf="f['senha'].touched && f['senha'].errors?.['minlength']">A senha deve ter pelo menos 6 caracteres</span>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">CONFIRMAÇÃO DA SENHA <span class="req">*</span></label>
+          <div class="input-wrapper" [class.error]="f['confirmacaoSenha'].touched && (f['confirmacaoSenha'].invalid || senhasDiferentes)">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <ion-input formControlName="confirmacaoSenha" type="password" placeholder="Repita a senha"></ion-input>
+          </div>
+          <span class="error-text" *ngIf="f['confirmacaoSenha'].touched && f['confirmacaoSenha'].errors?.['required']">A confirmação é obrigatória</span>
+          <span class="error-text" *ngIf="f['confirmacaoSenha'].touched && senhasDiferentes">As senhas não coincidem</span>
+        </div>
+
+        <ion-button expand="block" type="submit" [disabled]="usuarioForm.invalid || senhasDiferentes" class="gradient-btn ion-margin-top">
+          <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+          <span>CRIAR CONTA</span>
+        </ion-button>
+
+      </div>
+    </form>
+
+    <div class="form-footer">
+      <p>Campos marcados com <span class="req">*</span> são de preenchimento obrigatório.</p>
+    </div>
+  </div>
+</ion-content>

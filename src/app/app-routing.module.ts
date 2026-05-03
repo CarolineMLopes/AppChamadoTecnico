@@ -16,6 +16,10 @@ const routes: Routes = [
     loadChildren: () => import('./pages/login/login.module').then(m => m.LoginPageModule)
   },
   {
+    path: 'cadastrar-usuario',
+    loadChildren: () => import('./pages/cadastrar-usuario/cadastrar-usuario.module').then(m => m.CadastrarUsuarioPageModule)
+  },
+  {
     path: 'menu-admin',
     loadChildren: () => import('./pages/menu-admin/menu-admin.module').then(m => m.MenuAdminPageModule),
     canActivate: [AuthGuard, AdminGuard]

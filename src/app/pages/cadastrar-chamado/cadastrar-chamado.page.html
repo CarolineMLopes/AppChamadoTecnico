@@ -67,6 +67,9 @@
             <ion-segment-button value="alta">
               <ion-label>ALTA</ion-label>
             </ion-segment-button>
+            <ion-segment-button value="urgente">
+              <ion-label>URGENTE</ion-label>
+            </ion-segment-button>
           </ion-segment>
         </div>
 
@@ -77,6 +80,13 @@
             <ion-select formControlName="tecnicoResponsavel" placeholder="Atribuir a..." interface="action-sheet">
               <ion-select-option *ngFor="let t of tecnicos" [value]="t.nome">{{ t.nome }}</ion-select-option>
             </ion-select>
+          </div>
+        </div>
+
+        <div class="input-section">
+          <label class="field-label">OBSERVAÇÃO</label>
+          <div class="input-wrapper textarea">
+            <ion-textarea formControlName="observacao" rows="3" placeholder="Alguma informação adicional? (opcional)"></ion-textarea>
           </div>
         </div>
 

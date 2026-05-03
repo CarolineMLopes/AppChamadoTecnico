@@ -30,7 +30,8 @@ export class CadastrarChamadoPage implements OnInit {
       titulo:      ['', Validators.required],
       descricao:   ['', Validators.required],
       prioridade:  ['media', Validators.required],
-      tecnicoResponsavel: ['', Validators.required]
+      tecnicoResponsavel: ['', Validators.required],
+      observacao:  ['']
     });
   }
 

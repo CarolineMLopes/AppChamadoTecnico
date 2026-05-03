@@ -7,6 +7,9 @@ interface Usuario {
   senha: string;
   perfil: Perfil;
   nome: string;
+  email?: string;
+  telefone?: string;
+  departamento?: string;
 }
 
 @Injectable({
@@ -49,5 +52,22 @@ export class AuthService {
 
   getNome(): string | null {
     return this.nomeAtual;
+  }
+
+  cadastrarUsuario(dados: { nome: string; email: string; telefone: string; departamento: string; usuario: string; senha: string }): boolean {
+    const existe = this.usuarios.some(u => u.usuario === dados.usuario);
+    if (existe) {
+      return false;
+    }
+    this.usuarios.push({
+      usuario: dados.usuario,
+      senha: dados.senha,
+      perfil: 'user',
+      nome: dados.nome,
+      email: dados.email,
+      telefone: dados.telefone,
+      departamento: dados.departamento
+    });
+    return true;
   }
 }

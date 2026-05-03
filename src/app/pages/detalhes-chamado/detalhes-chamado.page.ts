@@ -56,8 +56,9 @@ export class DetalhesChamadoPage implements OnInit {
       header: 'Atualizar Status',
       inputs: [
         { type: 'radio', label: 'Aberto', value: 'aberto', checked: this.chamado.status === 'aberto' },
-        { type: 'radio', label: 'Em Andamento', value: 'em_andamento', checked: this.chamado.status === 'em_andamento' },
-        { type: 'radio', label: 'Concluído', value: 'concluido', checked: this.chamado.status === 'concluido' }
+        { type: 'radio', label: 'Em Atendimento', value: 'em_andamento', checked: this.chamado.status === 'em_andamento' },
+        { type: 'radio', label: 'Concluído', value: 'concluido', checked: this.chamado.status === 'concluido' },
+        { type: 'radio', label: 'Cancelado', value: 'cancelado', checked: this.chamado.status === 'cancelado' }
       ],
       buttons: [
         { text: 'Cancelar', role: 'cancel' },
@@ -99,9 +100,10 @@ export class DetalhesChamadoPage implements OnInit {
 
   formatStatus(status: string): string {
     const map: Record<string, string> = {
-      aberto: 'Aberto',
-      em_andamento: 'Em Andamento',
-      concluido: 'Concluído'
+      aberto:       'Aberto',
+      em_andamento: 'Em Atendimento',
+      concluido:    'Concluído',
+      cancelado:    'Cancelado'
     };
     return map[status] || status;
   }

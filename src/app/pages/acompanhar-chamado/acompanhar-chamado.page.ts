@@ -46,6 +46,7 @@ export class AcompanharChamadoPage {
       case 'aberto':       return 'primary';
       case 'em_andamento': return 'warning';
       case 'concluido':    return 'success';
+      case 'cancelado':    return 'danger';
       default:             return 'medium';
     }
   }
@@ -55,6 +56,7 @@ export class AcompanharChamadoPage {
       case 'aberto':       return 'alert-circle-outline';
       case 'em_andamento': return 'play-circle-outline';
       case 'concluido':    return 'checkmark-circle-outline';
+      case 'cancelado':    return 'close-circle-outline';
       default:             return 'help-circle-outline';
     }
   }
@@ -62,8 +64,9 @@ export class AcompanharChamadoPage {
   getStatusLabel(status: string): string {
     const map: Record<string, string> = {
       aberto:       'Aberto',
-      em_andamento: 'Em Andamento',
-      concluido:    'Concluído'
+      em_andamento: 'Em Atendimento',
+      concluido:    'Concluído',
+      cancelado:    'Cancelado'
     };
     return map[status] || status;
   }
