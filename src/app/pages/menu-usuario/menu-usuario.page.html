@@ -1,0 +1,40 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Minha Área</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+  <div class="menu-container">
+
+    <div class="welcome-banner user-banner">
+      <ion-icon name="person-circle-outline"></ion-icon>
+      <h2>Olá, {{ nomeUsuario }}!</h2>
+      <p>O que você precisa hoje?</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <button class="menu-card" (click)="irPara('/cadastrar-chamado')">
+        <div class="card-icon primary">
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </div>
+        <span>Abrir Chamado</span>
+      </button>
+
+      <button class="menu-card" (click)="irPara('/acompanhar-chamado')">
+        <div class="card-icon success">
+          <ion-icon name="eye-outline"></ion-icon>
+        </div>
+        <span>Meus Chamados</span>
+      </button>
+
+    </div>
+
+    <ion-button expand="block" fill="outline" color="danger" (click)="sair()" class="sair-btn">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Sair
+    </ion-button>
+
+  </div>
+</ion-content>

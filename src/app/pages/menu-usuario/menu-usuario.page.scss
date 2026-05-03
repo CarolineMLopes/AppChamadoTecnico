@@ -1,0 +1,94 @@
+.menu-content {
+  --background: #f4f5f8;
+}
+
+.menu-container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.welcome-banner {
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  color: white;
+
+  ion-icon {
+    font-size: 52px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 4px;
+  }
+
+  p {
+    font-size: 13px;
+    margin: 0;
+    opacity: 0.9;
+  }
+}
+
+.user-banner {
+  background: linear-gradient(135deg, #0891b2, #06b6d4);
+  box-shadow: 0 4px 16px rgba(8, 145, 178, 0.3);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.menu-card {
+  background: white;
+  border: none;
+  border-radius: 16px;
+  padding: 28px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    ion-icon {
+      font-size: 28px;
+      color: white;
+    }
+
+    &.primary { background: var(--ion-color-primary); }
+    &.success { background: var(--ion-color-success); }
+  }
+
+  span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    text-align: center;
+  }
+}
+
+.sair-btn {
+  --border-radius: 12px;
+  height: 48px;
+  margin-top: 4px;
+}

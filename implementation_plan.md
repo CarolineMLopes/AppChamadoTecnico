@@ -83,13 +83,32 @@ atualizarStatus(id: number, status: string, observacao: string) {
   }
 }
 
-## 7. Fluxo do Aplicativo   
-Login -> Menu Principal   
-Do Menu, o usuário pode acessar:
--> Cadastro/Lista de Chamados -> Detalhes -> Atualizar Status.  
--> Cadastro/Lista de Técnicos.  
--> Resumo e Sobre.  
--> Sair (Encerra a sessão).  
+## 7. Fluxo do Aplicativo
+
+Menu Usuário
+Login -> Menu Usuário
+        --> Cadastrar Chamado (Abertura de nova solicitação)   
+        --> Acompanhar Meus Chamados (Visualizar status e interações do técnico)   
+        --> Sobre o Aplicativo (Informações do projeto)   
+        --> Sair (Encerrar sessão) 
+
+Menu Técnico
+Login -> Menu Técnico
+        --> Lista de Chamados (Visualizar chamados abertos/pendentes)   
+          --> Visualizar Detalhes (Dados completos do problema)   
+          --> Aceitar Atendimento (Mudar status para "Em atendimento")   
+          --> Atualizar Status / Concluir (Finalizar com observações)   
+        --> Cadastrar Técnico (Permissão para registrar parceiros de equipe)      
+        --> Sair 
+
+Menu Administrador
+Login -> Menu Administrador
+        --> Visualizar Todos os Chamados (Filtros por status/prioridade)   
+        --> Resumo dos Chamados (Dashboard com indicadores e totais)   
+        --> Lista de Técnicos (Visualizar e excluir registros)   
+        --> Cadastrar Técnico (Inserir novos técnicos no sistema)     
+        --> Sair 
+
 
 ## 8. Validações ObrigatóriasLogin: 
 Login: Usuário e senha são obrigatórios.  

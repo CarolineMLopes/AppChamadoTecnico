@@ -1,0 +1,127 @@
+.main-content {
+  --background: #f4f5f8;
+}
+
+.main-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tecnico-banner {
+  background: linear-gradient(135deg, #0a6ebd, #3dc2ff);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: white;
+  box-shadow: 0 4px 14px rgba(10, 110, 189, 0.3);
+
+  ion-icon {
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    margin: 0 0 2px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+}
+
+.chamado-list {
+  background: transparent;
+  padding: 0;
+}
+
+.chamado-item {
+  --background: white;
+  --border-radius: 14px;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+  .status-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 4px;
+
+    ion-icon {
+      font-size: 22px;
+      color: white;
+    }
+
+    &.aberto       { background: var(--ion-color-primary); }
+    &.em_andamento { background: var(--ion-color-warning); }
+  }
+
+  ion-label {
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ion-color-dark);
+      margin-bottom: 3px;
+    }
+
+    p {
+      font-size: 13px;
+      color: var(--ion-color-medium);
+      margin-bottom: 6px;
+    }
+  }
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  ion-badge {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .date-text {
+    font-size: 11px;
+    color: var(--ion-color-medium);
+    margin-left: auto;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 64px;
+    color: var(--ion-color-success);
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--ion-color-dark);
+  }
+
+  p {
+    font-size: 14px;
+  }
+}

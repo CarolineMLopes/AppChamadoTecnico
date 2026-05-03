@@ -4,7 +4,7 @@ export interface Chamado {
   setor: string;
   titulo: string;
   descricao: string;
-  prioridade: 'baixa' | 'media' | 'alta';
+  prioridade: 'baixa' | 'media' | 'alta' | 'urgente';
   dataAbertura: Date;
   tecnicoResponsavel?: string;
   status: 'aberto' | 'em_andamento' | 'concluido';

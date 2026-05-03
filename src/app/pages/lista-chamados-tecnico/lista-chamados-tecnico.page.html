@@ -1,0 +1,55 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Meus Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="main-content">
+  <div class="main-container">
+
+    <div class="tecnico-banner">
+      <ion-icon name="construct-outline"></ion-icon>
+      <div>
+        <h3>Olá, {{ nomeUsuario }}</h3>
+        <p>{{ chamados.length }} chamado(s) pendente(s)</p>
+      </div>
+    </div>
+
+    <ion-list lines="none" class="chamado-list">
+      <ion-item
+        *ngFor="let chamado of chamados"
+        (click)="verDetalhes(chamado.id)"
+        class="chamado-item"
+        detail="true">
+        <div slot="start" class="status-dot" [class]="chamado.status">
+          <ion-icon [name]="getStatusIcon(chamado.status)"></ion-icon>
+        </div>
+        <ion-label>
+          <h3>{{ chamado.titulo }}</h3>
+          <p>{{ chamado.solicitante }} — {{ chamado.setor }}</p>
+          <div class="badge-row">
+            <ion-badge [color]="getPriorityColor(chamado.prioridade)">
+              {{ chamado.prioridade | titlecase }}
+            </ion-badge>
+            <ion-badge [color]="getStatusColor(chamado.status)" class="status-badge">
+              {{ getStatusLabel(chamado.status) }}
+            </ion-badge>
+            <span class="date-text">{{ chamado.dataAbertura | date:'dd/MM HH:mm' }}</span>
+          </div>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+
+    <div *ngIf="chamados.length === 0" class="empty-state">
+      <ion-icon name="checkmark-done-circle-outline"></ion-icon>
+      <h3>Tudo em dia!</h3>
+      <p>Nenhum chamado aberto ou em andamento.</p>
+    </div>
+
+  </div>
+</ion-content>

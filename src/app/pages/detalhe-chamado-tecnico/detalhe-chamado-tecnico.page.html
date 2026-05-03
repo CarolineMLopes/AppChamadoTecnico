@@ -1,0 +1,108 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/lista-chamados-tecnico"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalhes do Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding details-content">
+
+  <div *ngIf="chamado" class="details-container">
+
+    <!-- Cabeçalho de status e prioridade -->
+    <div class="header-section">
+      <ion-badge [color]="getPriorityColor(chamado.prioridade)" class="priority-badge">
+        PRIORIDADE {{ chamado.prioridade | uppercase }}
+      </ion-badge>
+      <ion-badge [color]="chamado.status === 'aberto' ? 'primary' : 'warning'" class="status-badge">
+        {{ formatStatus(chamado.status) }}
+      </ion-badge>
+    </div>
+
+    <!-- Informações do chamado -->
+    <div class="info-card">
+      <div class="info-group">
+        <label>Título</label>
+        <h2>{{ chamado.titulo }}</h2>
+      </div>
+      <div class="divider"></div>
+
+      <div class="info-row">
+        <div class="info-group half">
+          <label>Solicitante</label>
+          <p>{{ chamado.solicitante }}</p>
+        </div>
+        <div class="info-group half">
+          <label>Setor</label>
+          <p>{{ chamado.setor }}</p>
+        </div>
+      </div>
+      <div class="divider"></div>
+
+      <div class="info-row">
+        <div class="info-group half">
+          <label>Data de Abertura</label>
+          <p>{{ chamado.dataAbertura | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+        <div class="info-group half">
+          <label>Técnico Responsável</label>
+          <p>{{ chamado.tecnicoResponsavel || 'Não atribuído' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Descrição -->
+    <div class="description-section">
+      <label>Descrição do Problema</label>
+      <div class="description-text">{{ chamado.descricao }}</div>
+    </div>
+
+    <!-- Observação existente (somente leitura, se houver) -->
+    <div class="description-section" *ngIf="chamado.observacao && chamado.status !== 'em_andamento'">
+      <label>Observação Registrada</label>
+      <div class="description-text">{{ chamado.observacao }}</div>
+    </div>
+
+    <!-- Ação: Aceitar (somente se aberto) -->
+    <div class="action-section" *ngIf="chamado.status === 'aberto'">
+      <ion-button expand="block" color="primary" (click)="aceitarAtendimento()">
+        <ion-icon slot="start" name="play-circle-outline"></ion-icon>
+        Aceitar Atendimento
+      </ion-button>
+    </div>
+
+    <!-- Ação: Concluir (somente se em andamento) -->
+    <div class="action-section" *ngIf="chamado.status === 'em_andamento'">
+      <div class="obs-label">
+        Observação / Solução Aplicada
+        <span class="obrigatorio">*</span>
+      </div>
+
+      <ion-item lines="none" class="obs-input">
+        <ion-textarea
+          [(ngModel)]="observacao"
+          rows="5"
+          placeholder="Descreva detalhadamente o que foi feito para resolver o problema..."
+          [class.input-error]="tentouConcluir && !observacao.trim()">
+        </ion-textarea>
+      </ion-item>
+      <div class="error-msg" *ngIf="tentouConcluir && !observacao.trim()">
+        A observação é obrigatória para concluir o chamado.
+      </div>
+
+      <ion-button expand="block" color="success" (click)="concluirChamado()" class="ion-margin-top">
+        <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+        Concluir Chamado
+      </ion-button>
+    </div>
+
+  </div>
+
+  <div *ngIf="!chamado" class="empty-state">
+    <p>Chamado não encontrado.</p>
+    <ion-button routerLink="/lista-chamados-tecnico">Voltar</ion-button>
+  </div>
+
+</ion-content>

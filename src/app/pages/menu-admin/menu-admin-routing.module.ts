@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { SobrePage } from './sobre.page';
+import { MenuAdminPage } from './menu-admin.page';
 
-const routes: Routes = [{ path: '', component: SobrePage }];
+const routes: Routes = [{ path: '', component: MenuAdminPage }];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class SobrePageRoutingModule {}
+export class MenuAdminPageRoutingModule {}

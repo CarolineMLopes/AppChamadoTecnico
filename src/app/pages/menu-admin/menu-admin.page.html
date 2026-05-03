@@ -1,0 +1,58 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-title>Área Administrativa</ion-title>
+    <ion-buttons slot="end">
+      <ion-chip color="light" class="admin-chip">
+        <ion-icon name="shield-checkmark-outline"></ion-icon>
+        <ion-label>Admin</ion-label>
+      </ion-chip>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="menu-content">
+  <div class="menu-container">
+
+    <div class="welcome-banner admin-banner">
+      <ion-icon name="shield-checkmark-outline"></ion-icon>
+      <h2>Painel Administrativo</h2>
+      <p>Bem-vindo, {{ nomeUsuario }}</p>
+    </div>
+
+    <div class="section-label">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+      <span>Acesso exclusivo — Administrador</span>
+    </div>
+
+    <div class="menu-grid">
+
+      <button class="menu-card" (click)="irPara('/home')">
+        <div class="card-icon danger">
+          <ion-icon name="list-outline"></ion-icon>
+        </div>
+        <span>Visualizar Chamados</span>
+      </button>
+
+      <button class="menu-card" (click)="irPara('/lista-tecnicos')">
+        <div class="card-icon success">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <span>Lista de Técnicos</span>
+      </button>
+
+      <button class="menu-card" (click)="irPara('/cadastro-tecnico')">
+        <div class="card-icon warning">
+          <ion-icon name="person-add-outline"></ion-icon>
+        </div>
+        <span>Cadastro Técnico</span>
+      </button>
+
+    </div>
+
+    <ion-button expand="block" fill="outline" color="danger" (click)="sair()" class="sair-btn">
+      <ion-icon slot="start" name="log-out-outline"></ion-icon>
+      Sair
+    </ion-button>
+
+  </div>
+</ion-content>

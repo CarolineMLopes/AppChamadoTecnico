@@ -1,0 +1,99 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu-usuario"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Meus Chamados</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="abrirNovoChamado()">
+        <ion-icon slot="icon-only" name="add-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="main-content">
+  <div class="main-container">
+
+    <!-- Estatísticas rápidas -->
+    <div class="stats-row">
+      <div class="stat-chip">
+        <span class="stat-num">{{ meusChamados.length }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-chip success">
+        <span class="stat-num">{{ meusChamados | statusCount:'concluido' }}</span>
+        <span class="stat-label">Concluídos</span>
+      </div>
+      <div class="stat-chip warning">
+        <span class="stat-num">{{ meusChamados | statusCount:'em_andamento' }}</span>
+        <span class="stat-label">Em Andamento</span>
+      </div>
+      <div class="stat-chip primary">
+        <span class="stat-num">{{ meusChamados | statusCount:'aberto' }}</span>
+        <span class="stat-label">Abertos</span>
+      </div>
+    </div>
+
+    <!-- Lista -->
+    <ion-list lines="none" class="chamado-list">
+      <div class="chamado-card" *ngFor="let chamado of meusChamados">
+        <div class="card-header">
+          <span class="card-titulo">{{ chamado.titulo }}</span>
+          <ion-badge [color]="getStatusColor(chamado.status)" class="status-badge">
+            <ion-icon [name]="getStatusIcon(chamado.status)"></ion-icon>
+            {{ getStatusLabel(chamado.status) }}
+          </ion-badge>
+        </div>
+
+        <div class="card-meta">
+          <span class="meta-item">
+            <ion-icon name="business-outline"></ion-icon>
+            {{ chamado.setor }}
+          </span>
+          <span class="meta-item">
+            <ion-icon name="calendar-outline"></ion-icon>
+            {{ chamado.dataAbertura | date:'dd/MM/yyyy' }}
+          </span>
+        </div>
+
+        <div class="card-footer">
+          <ion-badge [color]="getPriorityColor(chamado.prioridade)" class="priority-badge">
+            {{ chamado.prioridade | titlecase }}
+          </ion-badge>
+          <span class="tecnico-info" *ngIf="chamado.tecnicoResponsavel">
+            <ion-icon name="construct-outline"></ion-icon>
+            {{ chamado.tecnicoResponsavel }}
+          </span>
+          <span class="tecnico-info sem-tecnico" *ngIf="!chamado.tecnicoResponsavel">
+            Aguardando atribuição
+          </span>
+        </div>
+
+        <!-- Observação do técnico (visível ao usuário após atualização) -->
+        <div class="obs-section" *ngIf="chamado.observacao">
+          <ion-icon name="chatbubble-outline"></ion-icon>
+          <span>{{ chamado.observacao }}</span>
+        </div>
+      </div>
+    </ion-list>
+
+    <!-- Estado vazio -->
+    <div *ngIf="meusChamados.length === 0" class="empty-state">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <h3>Nenhum chamado encontrado</h3>
+      <p>Você ainda não abriu nenhum chamado.</p>
+      <ion-button (click)="abrirNovoChamado()" class="ion-margin-top">
+        <ion-icon slot="start" name="add-outline"></ion-icon>
+        Abrir Primeiro Chamado
+      </ion-button>
+    </div>
+
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="abrirNovoChamado()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

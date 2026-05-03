@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { NavController, AlertController } from '@ionic/angular';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-menu',
@@ -10,7 +11,8 @@ import { NavController, AlertController } from '@ionic/angular';
 export class MenuPage {
   constructor(
     private navCtrl: NavController,
-    private alertCtrl: AlertController
+    private alertCtrl: AlertController,
+    private authService: AuthService
   ) {}
 
   irPara(rota: string) {
@@ -25,7 +27,10 @@ export class MenuPage {
         { text: 'Cancelar', role: 'cancel' },
         {
           text: 'Sair',
-          handler: () => this.navCtrl.navigateRoot('/login')
+          handler: () => {
+            this.authService.logout();
+            this.navCtrl.navigateRoot('/login');
+          }
         }
       ]
     });

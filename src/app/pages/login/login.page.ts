@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { NavController, ToastController } from '@ionic/angular';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -13,7 +14,8 @@ export class LoginPage {
 
   constructor(
     private navCtrl: NavController,
-    private toastCtrl: ToastController
+    private toastCtrl: ToastController,
+    private authService: AuthService
   ) {}
 
   async entrar() {
@@ -21,8 +23,13 @@ export class LoginPage {
       this.mostrarErro('Usuário e senha são obrigatórios.');
       return;
     }
-    if (this.usuario === 'admin' && this.senha === '1234') {
-      this.navCtrl.navigateRoot('/menu');
+    const perfil = this.authService.login(this.usuario.trim(), this.senha.trim());
+    if (perfil === 'admin') {
+      this.navCtrl.navigateRoot('/menu-admin');
+    } else if (perfil === 'user') {
+      this.navCtrl.navigateRoot('/menu-usuario');
+    } else if (perfil === 'tecnico') {
+      this.navCtrl.navigateRoot('/lista-chamados-tecnico');
     } else {
       this.mostrarErro('Usuário ou senha incorretos.');
     }

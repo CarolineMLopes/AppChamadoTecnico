@@ -108,6 +108,7 @@ export class DetalhesChamadoPage implements OnInit {
 
   getPriorityColor(prioridade: string) {
     switch (prioridade) {
+      case 'urgente': return 'danger';
       case 'alta': return 'danger';
       case 'media': return 'warning';
       case 'baixa': return 'success';
