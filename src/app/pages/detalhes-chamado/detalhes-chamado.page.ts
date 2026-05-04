@@ -118,12 +118,13 @@ export class DetalhesChamadoPage implements OnInit {
     }
   }
 
-  getStatusIcon(status: string) {
+  getStatusColor(status: string): string {
     switch (status) {
-      case 'aberto': return 'alert-circle-outline';
-      case 'em_andamento': return 'play-circle-outline';
-      case 'concluido': return 'checkmark-circle-outline';
-      default: return 'help-circle-outline';
+      case 'aberto': return 'primary';
+      case 'em_andamento': return 'warning';
+      case 'concluido': return 'success';
+      case 'cancelado': return 'danger';
+      default: return 'medium';
     }
   }
 }

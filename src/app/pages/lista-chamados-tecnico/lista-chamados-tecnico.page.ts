@@ -32,6 +32,10 @@ export class ListaChamadosTecnicoPage {
     );
   }
 
+  getStatusCount(status: Chamado['status']): number {
+    return this.chamados.filter(chamado => chamado.status === status).length;
+  }
+
   verDetalhes(id: string) {
     this.navCtrl.navigateForward(['/detalhe-chamado-tecnico', id]);
   }

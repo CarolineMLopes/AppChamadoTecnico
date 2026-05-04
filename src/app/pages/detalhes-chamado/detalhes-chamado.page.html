@@ -12,17 +12,16 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="ion-padding">
+<ion-content class="ion-padding details-content">
   <div *ngIf="chamado" class="details-container">
 
     <div class="header-section">
       <ion-badge [color]="getPriorityColor(chamado.prioridade)" class="priority-badge">
         PRIORIDADE {{ chamado.prioridade | uppercase }}
       </ion-badge>
-      <div class="status-pill" [class]="chamado.status">
-        <ion-icon [name]="getStatusIcon(chamado.status)"></ion-icon>
-        <span>{{ formatStatus(chamado.status) }}</span>
-      </div>
+      <ion-badge [color]="getStatusColor(chamado.status)" class="status-badge">
+        {{ formatStatus(chamado.status) }}
+      </ion-badge>
     </div>
 
     <div class="info-card">
@@ -66,10 +65,12 @@
       <div class="description-text">{{ chamado.observacao }}</div>
     </div>
 
-    <ion-button expand="block" (click)="atualizarStatus()" class="action-btn">
-      <ion-icon slot="start" name="refresh-outline"></ion-icon>
-      Atualizar Status
-    </ion-button>
+    <div class="action-section">
+      <ion-button expand="block" (click)="atualizarStatus()" class="action-btn">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Atualizar Status
+      </ion-button>
+    </div>
   </div>
 
   <div *ngIf="!chamado" class="empty-state">

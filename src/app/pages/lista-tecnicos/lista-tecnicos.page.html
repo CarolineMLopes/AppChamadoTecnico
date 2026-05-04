@@ -12,8 +12,32 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content class="main-content">
   <div class="main-container">
+    <div class="summary-card">
+      <div>
+        <span class="summary-label">Equipe Técnica</span>
+        <h3>{{ tecnicos.length }} profissional(is) cadastrado(s)</h3>
+        <p>Gerencie disponibilidade e contatos da equipe.</p>
+      </div>
+      <ion-icon name="people-outline"></ion-icon>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-chip">
+        <span class="stat-num">{{ tecnicos.length }}</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-chip success">
+        <span class="stat-num">{{ getSituacaoCount('ativo') }}</span>
+        <span class="stat-label">Ativos</span>
+      </div>
+      <div class="stat-chip medium">
+        <span class="stat-num">{{ getSituacaoCount('inativo') }}</span>
+        <span class="stat-label">Inativos</span>
+      </div>
+    </div>
+
     <ion-list lines="none" class="tecnico-list">
       <ion-item-sliding *ngFor="let tecnico of tecnicos">
         <ion-item class="tecnico-item">
@@ -23,7 +47,12 @@
           <ion-label>
             <h3>{{ tecnico.nome }}</h3>
             <p>{{ tecnico.especialidade }}</p>
-            <p class="contato">{{ tecnico.contato }}</p>
+            <div class="meta-row">
+              <span class="meta-item contato">
+                <ion-icon name="call-outline"></ion-icon>
+                {{ tecnico.contato }}
+              </span>
+            </div>
           </ion-label>
           <ion-badge slot="end" [color]="tecnico.situacao === 'ativo' ? 'success' : 'medium'">
             {{ tecnico.situacao | titlecase }}

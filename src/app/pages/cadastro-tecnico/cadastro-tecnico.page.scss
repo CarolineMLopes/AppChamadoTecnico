@@ -4,7 +4,7 @@
 
 .tech-grad {
   height: 180px;
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
 }
 
 .content-wrapper {
@@ -86,9 +86,9 @@
   }
 
   &:focus-within {
-    border-color: #4f46e5;
+    border-color: #06b6d4;
     background: #0f172a;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
   }
 
   ion-icon {
@@ -97,7 +97,7 @@
     margin-right: 12px;
   }
 
-  ion-input, ion-select {
+  ion-input, ion-select, ion-textarea {
     --padding-start: 0;
     font-weight: 600;
     color: #ffffff;
@@ -121,19 +121,19 @@
   ion-segment-button {
     --indicator-color: #1e293b;
     --color: #94a3b8;
-    --color-checked: #818cf8;
+    --color-checked: #22d3ee;
     font-weight: 700;
-    font-size: 12px;
+    font-size: 11px;
     min-height: 40px;
   }
 }
 
 .gradient-btn {
-  --background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  --background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
   --border-radius: 14px;
   height: 56px;
   margin-top: 30px;
-  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
 
   span {
     font-weight: 800;

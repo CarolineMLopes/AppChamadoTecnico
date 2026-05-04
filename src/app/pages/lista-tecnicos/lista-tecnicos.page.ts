@@ -26,6 +26,10 @@ export class ListaTecnicosPage {
     this.navCtrl.navigateForward('/cadastro-tecnico');
   }
 
+  getSituacaoCount(situacao: Tecnico['situacao']): number {
+    return this.tecnicos.filter(tecnico => tecnico.situacao === situacao).length;
+  }
+
   async excluir(id: string) {
     const alert = await this.alertCtrl.create({
       header: 'Excluir Técnico',

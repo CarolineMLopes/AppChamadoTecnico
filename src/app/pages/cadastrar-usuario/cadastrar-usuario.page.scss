@@ -3,20 +3,19 @@
 }
 
 .user-grad {
-  height: 340px;
-  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+  height: 180px;
+  background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
 }
 
 .content-wrapper {
   padding: 20px;
-  margin-top: -185px;
+  margin-top: -120px;
 }
 
 .form-header {
   text-align: center;
   margin-bottom: 25px;
-  color: #ffffff;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+  color: white;
 
   .icon-circle {
     width: 64px;
@@ -63,73 +62,84 @@
     display: block;
     font-size: 11px;
     font-weight: 700;
-    color: var(--ion-color-medium);
-    letter-spacing: 1px;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
     margin-bottom: 8px;
-  }
 
-  .req {
-    color: var(--ion-color-danger);
+    .req { color: #ef4444; }
   }
 
   .input-wrapper {
+    background: #0f172a;
+    border-radius: 14px;
     display: flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    padding: 0 16px;
-    transition: border-color 0.2s;
+    padding: 0 14px;
+    border: 2px solid transparent;
+    transition: all 0.2s;
 
     ion-icon {
-      color: var(--ion-color-medium);
-      font-size: 18px;
+      font-size: 20px;
+      color: #475569;
       margin-right: 12px;
-      flex-shrink: 0;
     }
 
-    ion-input {
-      --color: white;
-      --placeholder-color: var(--ion-color-medium);
-      flex: 1;
+    ion-input, ion-select, ion-textarea {
+      --padding-start: 0;
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 15px;
     }
 
     &.error {
-      border-color: var(--ion-color-danger);
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.05);
+
+      ion-icon { color: #ef4444; }
     }
 
     &:focus-within {
-      border-color: rgba(99, 102, 241, 0.6);
+      border-color: #06b6d4;
+      background: #0f172a;
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
     }
   }
 
   .error-text {
     display: block;
     font-size: 12px;
-    color: var(--ion-color-danger);
+    color: #ef4444;
     margin-top: 6px;
     padding-left: 4px;
   }
 }
 
 .gradient-btn {
-  --background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  --border-radius: 12px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  height: 52px;
+  --background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  --border-radius: 14px;
+  height: 56px;
+  margin-top: 30px;
+  box-shadow: 0 10px 20px rgba(6, 182, 212, 0.3);
+
+  span {
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
 }
 
 .form-footer {
   text-align: center;
-  padding: 16px 0 30px;
+  margin-top: 20px;
+  padding-bottom: 20px;
 
   p {
     font-size: 12px;
-    color: var(--ion-color-medium);
+    color: #475569;
+    font-weight: 500;
 
     .req {
-      color: var(--ion-color-danger);
+      color: #ef4444;
     }
   }
 }
