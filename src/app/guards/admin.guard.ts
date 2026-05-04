@@ -8,6 +8,7 @@ import { AuthService } from '../services/auth.service';
 export class AdminGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Restringe a rota ao perfil administrador
   canActivate(): boolean {
     if (this.authService.getProfile() === 'admin') {
       return true;

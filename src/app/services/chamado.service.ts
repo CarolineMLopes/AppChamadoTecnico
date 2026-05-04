@@ -2,10 +2,16 @@ import { Injectable } from '@angular/core';
 import { Chamado } from '../models/chamado.model';
 import { Tecnico } from '../models/tecnico.model';
 
+/**
+ * Serviço central de dados do aplicativo.
+ * Armazena e gerencia chamados e técnicos em arrays (sem banco de dados).
+ * Compartilhado entre todas as páginas via injeção de dependência Angular.
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class ChamadoService {
+  // Array principal de chamados - dados persistem apenas durante a sessão
   private chamados: Chamado[] = [
     {
       id: 'teste-tecnico-1',
@@ -21,18 +27,22 @@ export class ChamadoService {
     }
   ];
 
+  // Array de técnicos cadastrados
   private tecnicos: Tecnico[] = [];
 
-  // ---- Chamados ----
+  // ---- Operações de Chamados ----
 
+  // Retorna todos os chamados cadastrados
   getChamados(): Chamado[] {
     return this.chamados;
   }
 
+  // Busca chamado pelo identificador único
   getChamadoById(id: string): Chamado | undefined {
     return this.chamados.find(c => c.id === id);
   }
 
+  // Gera ID automático com timestamp e registra a data de abertura
   adicionarChamado(chamado: Omit<Chamado, 'id' | 'dataAbertura'>): void {
     const novo: Chamado = {
       ...chamado,
@@ -42,6 +52,7 @@ export class ChamadoService {
     this.chamados.unshift(novo);
   }
 
+  // Substitui o chamado completo no array pelo índice encontrado
   atualizarChamado(chamado: Chamado): void {
     const idx = this.chamados.findIndex(c => c.id === chamado.id);
     if (idx !== -1) {
@@ -49,6 +60,7 @@ export class ChamadoService {
     }
   }
 
+  // Atualiza apenas status e observação do chamado
   atualizarStatus(id: string, status: 'aberto' | 'em_andamento' | 'concluido' | 'cancelado', observacao: string): void {
     const chamado = this.chamados.find(c => c.id === id);
     if (chamado) {
@@ -57,20 +69,24 @@ export class ChamadoService {
     }
   }
 
+  // Remove o chamado do array filtrando pelo ID
   excluirChamado(id: string): void {
     this.chamados = this.chamados.filter(c => c.id !== id);
   }
 
-  // ---- Técnicos ----
+  // ---- Operações de Técnicos ----
 
+  // Retorna todos os técnicos cadastrados
   getTecnicos(): Tecnico[] {
     return this.tecnicos;
   }
 
+  // Busca técnico pelo identificador único
   getTecnicoById(id: string): Tecnico | undefined {
     return this.tecnicos.find(t => t.id === id);
   }
 
+  // Gera ID automático com timestamp antes de adicionar ao array
   adicionarTecnico(tecnico: Omit<Tecnico, 'id'>): void {
     const novo: Tecnico = {
       ...tecnico,
@@ -79,12 +95,17 @@ export class ChamadoService {
     this.tecnicos.push(novo);
   }
 
+  // Remove o técnico do array filtrando pelo ID
   excluirTecnico(id: string): void {
     this.tecnicos = this.tecnicos.filter(t => t.id !== id);
   }
 
   // ---- Resumo ----
 
+  /**
+   * Calcula e retorna métricas agregadas dos chamados.
+   * Utilizado pela página de Resumo do administrador.
+   */
   getResumo() {
     const total = this.chamados.length;
     const abertos = this.chamados.filter(c => c.status === 'aberto').length;

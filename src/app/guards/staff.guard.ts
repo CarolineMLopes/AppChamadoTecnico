@@ -8,6 +8,7 @@ import { AuthService } from '../services/auth.service';
 export class StaffGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Permite acesso aos perfis de equipe interna: admin e técnico
   canActivate(): boolean {
     const profile = this.authService.getProfile();
     if (profile === 'admin' || profile === 'tecnico') {

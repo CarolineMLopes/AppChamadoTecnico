@@ -80,7 +80,7 @@
   transition: all 0.2s;
 
   &.readonly {
-    background: #0f172a;
+    background: rgba(255, 255, 255, 0.05);
     opacity: 0.5;
   }
 
@@ -123,7 +123,7 @@
 
   ion-segment-button {
     --indicator-color: #1e293b;
-    --color: #64748b;
+    --color: #94a3b8;
     --color-checked: #22d3ee;
     font-weight: 700;
     font-size: 11px;

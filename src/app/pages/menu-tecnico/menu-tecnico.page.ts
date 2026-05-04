@@ -1,15 +1,12 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { NavController, AlertController, IonicModule } from '@ionic/angular';
+import { NavController, AlertController } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-menu-tecnico',
   templateUrl: './menu-tecnico.page.html',
   styleUrls: ['./menu-tecnico.page.scss'],
-  standalone: true,
-  imports: [CommonModule, FormsModule, IonicModule]
+  standalone: false
 })
 export class MenuTecnicoPage {
   nomeUsuario: string | null = null;

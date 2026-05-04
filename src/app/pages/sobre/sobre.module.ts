@@ -11,8 +11,8 @@ import { SobrePage } from './sobre.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    SobrePageRoutingModule,
-    SobrePage // Moved from declarations to imports because it's now standalone
-  ]
+    SobrePageRoutingModule
+  ],
+  declarations: [SobrePage]
 })
 export class SobrePageModule {}

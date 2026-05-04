@@ -11,8 +11,8 @@ import { MenuTecnicoPage } from './menu-tecnico.page';
     CommonModule,
     FormsModule,
     IonicModule,
-    MenuTecnicoPageRoutingModule,
-    MenuTecnicoPage // Moved from declarations to imports because it's now standalone
-  ]
+    MenuTecnicoPageRoutingModule
+  ],
+  declarations: [MenuTecnicoPage]
 })
 export class MenuTecnicoPageModule {}

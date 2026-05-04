@@ -8,6 +8,7 @@ import { AuthService } from '../services/auth.service';
 export class TecnicoGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Restringe a rota ao perfil técnico
   canActivate(): boolean {
     if (this.authService.getProfile() === 'tecnico') {
       return true;
